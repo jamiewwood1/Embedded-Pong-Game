@@ -9,9 +9,9 @@ typedef struct {
     uint8_t x;
     uint8_t y;
     uint8_t direction;
-} Current_pos;
+} Position_t;
 
-Current_pos move_ball(Current_pos prev_pos) 
+Position_t move_ball(Position_t prev_pos) 
 
 #endif
 
