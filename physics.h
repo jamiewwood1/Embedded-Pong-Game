@@ -1,4 +1,15 @@
+/*
+Filename:
+physics.h
+
+Authors:
+Jamie Wood      JWO107
+Daniel Shelley  DSH117
+*/
+
+
 #ifndef PHYSICS_H
+#define PHYSICS_H
 
 #include "system.h"
 #include "timer.h"
@@ -8,11 +19,12 @@
 typedef struct {
     uint8_t x;
     uint8_t y;
-    uint8_t direction;
-} Position_t;
+    uint8_t x_dir;
+    uint8_t y_dir;
+} Ball_t;
 
-Position_t move_ball(Position_t prev_pos) 
+void move_ball(Ball_t* ball);
 
-#endif
+Ball_t* ball_init(uint8_t x, uint8_t y, uint8_t x_dir, uint8_t y_dir);
 
-
+#endif // PHYSICS_H
