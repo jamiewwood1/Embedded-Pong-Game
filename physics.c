@@ -10,7 +10,7 @@ Daniel Shelley  DSH117
 
 #include "physics.h"
 
-Ball_t move_ball(Ball_t ball) 
+void move_ball(Ball_t ball) 
 {
     if (ball.x_dir == 1) { // x_dir == 1 means moving to the right
         if (ball.x == 5) {
@@ -45,4 +45,20 @@ Ball_t move_ball(Ball_t ball)
     }
 
     // TODO add in interaction with paddle (x direction changing currently assumes hitting a paddle)
+}
+
+
+Ball_t* ball_init(uint8_t x, uint8_t y, uint8_t x_dir, uint8_t y_dir)
+{
+    Ball_t ball = {.x = x, .y = y, .x_dir = x_dir, .y_dir = y_dir};
+
+    return &ball;
+}
+
+
+Paddle_t* paddle_init(uint8_t y)
+{
+    Paddle_t paddle = {.y = y};
+
+    return &paddle;
 }
