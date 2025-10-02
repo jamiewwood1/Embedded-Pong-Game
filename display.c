@@ -1,31 +1,35 @@
-static const uint8_t NUM_ROWS = 7;
-static const uint8_t NUM_COLS = 5;
+/*
+Filename:
+display.c
+
+Authors:
+Jamie Wood      JWO107
+Daniel Shelley  DSH117
+*/
 
 
-/** Define PIO pins driving LED matrix rows.  */
-static const pio_t rows[] =
-{
-    LEDMAT_ROW1_PIO, LEDMAT_ROW2_PIO, LEDMAT_ROW3_PIO, 
-    LEDMAT_ROW4_PIO, LEDMAT_ROW5_PIO, LEDMAT_ROW6_PIO,
-    LEDMAT_ROW7_PIO
-};
+#include "display.h"
 
 
-/** Define PIO pins driving LED matrix columns.  */
-static const pio_t cols[] =
-{
-    LEDMAT_COL1_PIO, LEDMAT_COL2_PIO, LEDMAT_COL3_PIO,
-    LEDMAT_COL4_PIO, LEDMAT_COL5_PIO
-};
-
-
-static const uint8_t bitmap[] =
+static uint8_t bitmap[] =
 {
     0x00, 0x00, 0x00, 0x00, 0x00
 };
 
 
-static void display_column (uint8_t row_pattern, uint8_t current_column)
+void display_init(uint16_t display_rate)
+{
+    // Initialize LED Matrix
+    for (uint8_t i = 0; i < NUM_ROWS; i += 1) {
+        pio_config_set(rows[i], PIO_OUTPUT_HIGH);
+    }
+    for (uint8_t j = 0; j < NUM_COLS; j += 1) {
+        pio_config_set(cols[j], PIO_OUTPUT_LOW);
+    }
+}
+
+
+static void display_column(uint8_t row_pattern, uint8_t current_column)
 {
     uint8_t previous_column = current_column;
     if (previous_column == 0) {
@@ -47,7 +51,7 @@ static void display_column (uint8_t row_pattern, uint8_t current_column)
 }
 
 
-void refresh_matrix(uint8_t bitmap[]);
+void refresh_matrix();
 {
     static uint8_t current_column = 0;
 
@@ -61,8 +65,8 @@ void refresh_matrix(uint8_t bitmap[]);
     }
 }
 
-// USE POINTERS
-void draw_bitmap(paddle1, paddle2, ball)
+
+void draw_bitmap(Paddle_t* paddle1, Paddle_t* paddle2, Ball_t* ball)
 {
     bitmap[0] = 0;
     bitmap[1] = 0;
@@ -75,22 +79,21 @@ void draw_bitmap(paddle1, paddle2, ball)
 }
 
 
-// CHANGE VARIABLE TYPE OF INPUTS
-void draw_paddles(paddle1, paddle2)
+void draw_paddles(Paddle_t* paddle1, Paddle_t* paddle2)
 {   
     // Player 1
-    bitmap[paddle1.y] |= 0b01000000;
-    bitmap[paddle1.y + 1] |= 0b01000000;
+    bitmap[paddle1->y] |= 0b01000000;
+    bitmap[paddle1->y + 1] |= 0b01000000;
 
     // Player 2
-    bitmap[paddle2.y] |= 0b00000001;
-    bitmap[paddle2.y + 1] |= 0b00000001;
+    bitmap[paddle2->y] |= 0b00000001;
+    bitmap[paddle2->y + 1] |= 0b00000001;
 }
 
 
-void draw_ball(ball)
+void draw_ball(Ball_t* ball)
 {
     // Draw ball
     // 6 - x because 1 << 0 corresponds to right edge, and 1 << 6 corresponds to left edge
-    bitmap[ball.y] |= 1 << (6 - ball.x);
+    bitmap[ball->y] |= 1 << (6 - ball->x);
 }
