@@ -21,15 +21,15 @@ void display_init(uint16_t display_rate)
 {
     // Initialize LED Matrix
     for (uint8_t i = 0; i < NUM_ROWS; i += 1) {
-        pio_config_set(rows[i], PIO_OUTPUT_HIGH);
+        pio_config_set(led_rows[i], PIO_OUTPUT_HIGH);
     }
     for (uint8_t j = 0; j < NUM_COLS; j += 1) {
-        pio_config_set(cols[j], PIO_OUTPUT_LOW);
+        pio_config_set(led_cols[j], PIO_OUTPUT_LOW);
     }
 }
 
 
-static void display_column(uint8_t row_pattern, uint8_t current_column)
+void display_column(uint8_t row_pattern, uint8_t current_column)
 {
     uint8_t previous_column = current_column;
     if (previous_column == 0) {
@@ -37,21 +37,21 @@ static void display_column(uint8_t row_pattern, uint8_t current_column)
     } else {
         previous_column -= 1;
     }
-    pio_output_high(cols[previous_column]);
+    pio_output_high(led_cols[previous_column]);
 
     for (uint8_t current_row = 0; current_row < NUM_ROWS; current_row += 1) {
         if ((row_pattern >> current_row) & 1) {
-            pio_output_low(rows[current_row]);
+            pio_output_low(led_rows[current_row]);
         } else {
-            pio_output_high(rows[current_row]);
+            pio_output_high(led_rows[current_row]);
         }
     }
 
-    pio_output_low(cols[current_column]);
+    pio_output_low(led_cols[current_column]);
 }
 
 
-void refresh_matrix();
+void refresh_matrix()
 {
     static uint8_t current_column = 0;
 
