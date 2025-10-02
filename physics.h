@@ -23,6 +23,10 @@ typedef struct {
     uint8_t y_dir;
 } Ball_t;
 
+typedef struct {
+    uint8_t y;
+} Paddle_t
+
 void move_ball(Ball_t* ball);
 
 Ball_t* ball_init(uint8_t x, uint8_t y, uint8_t x_dir, uint8_t y_dir);
