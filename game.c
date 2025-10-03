@@ -12,17 +12,20 @@ Daniel Shelley  DSH117
 #include "pacer.h"
 #include "display.h"
 #include "physics.h"
+#include "control.h"
 
 #define PACER_RATE 500
 #define DISPLAY_RATE 500 // for TinyGL and refresh rate
-#define DRAW_RATE 100
-#define GAME_RATE 50
+#define DRAW_RATE 100    // 1/5th of DISPLAY_RATE as 5 columns are rendered at a time
+#define GAME_RATE 50     // how often controls are fished for
+#define BALL_RATE 2      // how often the ball moves
 
 int main (void)
 {
     system_init();
     pacer_init(PACER_RATE);
     display_init(DISPLAY_RATE);
+    navswitch_init();
 
     uint8_t display_ticks = 0;
     uint8_t display_ratio = PACER_RATE / DISPLAY_RATE;
@@ -30,12 +33,17 @@ int main (void)
     uint8_t draw_ticks = 0;
     uint8_t draw_ratio = PACER_RATE / DRAW_RATE;
 
-    uint8_t game_ticks = 0; // For game logic updates
+    uint8_t game_ticks = 0; // For control logic updates
     uint8_t game_ratio = PACER_RATE / GAME_RATE;
 
+    uint8_t ball_ticks = 0; // For ball movement updates
+    uint8_t ball_ratio = PACER_RATE / BALL_RATE;
+
     Paddle_t pad_1 = paddle_init(0);
-    Paddle_t pad_2 = paddle_init(3);
+    Paddle_t pad_2 = paddle_init(0);
     Ball_t ball = ball_init(3, 3, 1, 1);
+
+    uint8_t nav_input = 0xFF;
 
     while (1)
     {
@@ -45,6 +53,7 @@ int main (void)
         display_ticks += 1;
         draw_ticks += 1;
         game_ticks += 1;
+        ball_ticks += 1;
 
         // only draw once all columns have displayed once
         if(draw_ticks >= draw_ratio) {
@@ -61,7 +70,14 @@ int main (void)
         // update game-logic
         if(game_ticks >= game_ratio) {
             // e.g read for navswitch input, change paddle position, update ball, transmit IR
-            continue;
+            receive_navswitch_input(&nav_input);
+            move_paddle(&pad_1, nav_input);
+        }
+
+        // update ball position
+        if(ball_ticks >= ball_ratio) {
+            move_ball(&ball, pad_1.y, pad_2.y);
+            ball_ticks = 0;
         }
     }
 }
