@@ -10,41 +10,72 @@ Daniel Shelley  DSH117
 
 #include "physics.h"
 
-void move_ball(Ball_t* ball) 
+
+void move_ball(Ball_t* ball, uint8_t paddle1_y, uint8_t paddle2_y)
 {
-    if (ball->x_dir == 1) { // x_dir == 1 means moving to the right
-        if (ball->x == 5) {
-            ball->x = 4;
-            ball->x_dir = 0;
+    if(ball->x_dir == 1) { // right
+        if((ball->x == 5) || ball->x == 6) { // hitting very edge is used in debugging
+            if(ball->y == paddle2_y) {
+                ball->y_dir = 1;
+                ball->x_dir = 0;
+                ball->x -= 1;
+            } else if(ball->y == (paddle2_y + 1)){
+                ball->y_dir = 0;
+                ball->x_dir = 0;
+                ball->x -= 1;
+            } else {
+                // ball->x += 1;
+                ball->x_dir = 0; // debugging
+                ball->x -= 1;    // debugging
+            }
         } else {
             ball->x += 1;
         }
-    } else {
-        if (ball->x == 1) {
-            ball->x = 2;
-            ball->x_dir = 1;
+    } else if(ball->x_dir == 0) { // left
+        if(ball->x == 1 || ball->x == 0) { // hitting very edge is used in debugging
+            if(ball->y == paddle1_y) {
+                ball->y_dir = 1;
+                ball->x_dir = 1;
+                ball->x += 1;
+            } else if(ball->y == (paddle1_y + 1)) {
+                ball->y_dir = 0;
+                ball->x_dir = 1;
+                ball->x += 1;
+            } else {
+                // ball->x -= 1;
+                ball->x_dir = 1; // debugging
+                ball->x += 1;    // debugging
+            }
         } else {
             ball->x -= 1;
         }
     }
 
-    if (ball->y_dir == 1) { // inverted because of matrix axis, y_dir == 1 means moving upwards
-        if (ball->y == 0) {
-            ball->y = 1;
+    if(ball->y_dir == 1) { // upwards
+        if(ball->y == 0) {
             ball->y_dir = 0;
+            ball->y += 1;
         } else {
             ball->y -= 1;
         }
-    } else {
-        if (ball->y == 4) {
-            ball->y = 3;
+    } else if(ball->y_dir == 0) { // downwards
+        if(ball->y == 4) {
             ball->y_dir = 1;
+            ball->y -= 1;
         } else {
             ball->y += 1;
         }
     }
+}
 
-    // TODO add in interaction with paddle (x direction changing currently assumes hitting a paddle)
+
+void move_paddle(Paddle_t* paddle, uint8_t input)
+{
+    if((paddle->y > 0) && (input == NAVSWITCH_WEST)) {
+        paddle->y -= 1;
+    } else if((paddle->y < 3) && (input == NAVSWITCH_EAST)) {
+        paddle->y += 1;
+    }
 }
 
 
