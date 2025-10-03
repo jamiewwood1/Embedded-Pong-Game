@@ -7,6 +7,8 @@ Jamie Wood      JWO107
 Daniel Shelley  DSH117
 */
 
+#ifndef DISPLAY_H
+#define DISPLAY_H
 
 #include "physics.h"
 #include "system.h"
@@ -45,3 +47,5 @@ void draw_bitmap(Paddle_t* paddle1, Paddle_t* paddle2, Ball_t* ball);
 void draw_paddles(Paddle_t* paddle1, Paddle_t* paddle2);
 
 void draw_ball(Ball_t* ball);
+
+#endif // DISPLAY_H
