@@ -55,7 +55,7 @@ void refresh_matrix()
 {
     static uint8_t current_column = 0;
 
-    display_column(bitmap, current_column);
+    display_column(bitmap[current_column], current_column);
 
     current_column += 1;
 
@@ -68,11 +68,11 @@ void refresh_matrix()
 
 void draw_bitmap(Paddle_t* paddle1, Paddle_t* paddle2, Ball_t* ball)
 {
-    bitmap[0] = 0;
-    bitmap[1] = 0;
-    bitmap[2] = 0;
-    bitmap[3] = 0;
-    bitmap[4] = 0;
+    bitmap[0] = 0x00;
+    bitmap[1] = 0x00;
+    bitmap[2] = 0x00;
+    bitmap[3] = 0x00;
+    bitmap[4] = 0x00;
 
     draw_paddles(paddle1, paddle2);
     draw_ball(ball);
@@ -95,5 +95,5 @@ void draw_ball(Ball_t* ball)
 {
     // Draw ball
     // 6 - x because 1 << 0 corresponds to right edge, and 1 << 6 corresponds to left edge
-    bitmap[ball->y] |= 1 << (6 - ball->x);
+    bitmap[ball->y] |= (1 << (6 - ball->x));
 }
