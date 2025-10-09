@@ -78,7 +78,7 @@ int main (void)
             // update ball position
             if (ball_ticks >= ball_ratio) {
                 uint8_t scored = move_ball(&ball, paddle.x);
-                send_message(&ball, scored);
+                //send_message(&ball, scored);
                 ball_ticks = 0;
             }
         } else {
