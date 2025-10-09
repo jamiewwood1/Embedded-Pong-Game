@@ -37,12 +37,15 @@ pacer.o: ../../utils/pacer.c ../../drivers/avr/system.h ../../drivers/avr/timer.
 timer.o: ../../drivers/avr/timer.c ../../drivers/avr/system.h ../../drivers/avr/timer.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
+ircom.o: ircom.c ../../drivers/avr/ir_uart.h ../../drivers/avr/system.h ircom.h
+	$(CC) -c $(CFLAGS) $< -o $@
+
 navswitch.o: ../../drivers/navswitch.c ../../drivers/avr/system.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 
 # Link: create ELF output file from object files.
-game.out: game.o system.o display.o physics.o control.o pacer.o timer.o navswitch.o
+game.out: game.o ircom.o system.o display.o physics.o control.o pacer.o timer.o navswitch.o
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 

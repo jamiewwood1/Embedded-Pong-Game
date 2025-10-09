@@ -30,7 +30,7 @@ uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x, uint8_t* turn)
                 ball->y_dir = UP;
             }
         } else if (ball->y == Y_MAX) {
-            score = 1; // ball missed paddle
+            paddle_miss = 1; // ball missed paddle
         } else if(ball->y_dir == UP && ball->y == Y_MIN) { // when hits ceiling
             ball->y = 0xFF;
             *turn = 0;

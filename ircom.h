@@ -11,12 +11,10 @@ Daniel Shelley  DSH117
 #define IRCOM_H
 
 #include "system.h"
-#include "pacer.h"
-#include "navswitch.h"
 #include "ir_uart.h"
 #include "tinygl.h"
 
-uint8_t construct_message(Ball_t* ball, uint8_t scored);
+uint8_t construct_message(Ball_t* ball);
 
 void send_message_ball(Ball_t* ball);
 

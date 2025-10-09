@@ -7,6 +7,7 @@ Jamie Wood      JWO107
 Daniel Shelley  DSH117
 */
 
+
 #include "ircom.h"
 
 #define POS_MASK    0b00000111  // Mask for Bits 0, 1, 2
@@ -22,7 +23,7 @@ uint8_t construct_message_ball(Ball_t* ball) {
 
 void send_message_ball(Ball_t* ball)
 {
-    uint8_t message = construct_pong_message(ball);
+    uint8_t message = construct_message(ball);
     ir_uart_putc((char)message);
 }
 
@@ -33,15 +34,15 @@ void send_message_lost ()
 
 
 
-vvoid receive_message(uint8_t message, Ball_t* ball)
+void receive_message(uint8_t message, Ball_t* ball)
 {
-    if (message == LOSS_FRAME)
-    {
-        if (score > 9)
-        // Opponent sent loss frame -> you win
-        display_score
-        return;
-    }
+    // if (message == LOSS_FRAME)
+    // {
+    //     if (score > 9)
+    //     // Opponent sent loss frame -> you win
+    //     // display_score
+    //     return;
+    // }
 
     ball->x = message & POS_MASK;
     ball->x_dir = (message & DIR_MASK) >> 3;
