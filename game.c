@@ -7,18 +7,25 @@ Jamie Wood      JWO107
 Daniel Shelley  DSH117
 */
 
-
 #include "system.h"
 #include "pacer.h"
 #include "display.h"
 #include "physics.h"
 #include "control.h"
 
+<<<<<<< HEAD
 #define PACER_RATE 500
 #define DISPLAY_RATE 500 // for TinyGL and refresh rate
 #define DRAW_RATE 100    // 1/5th of DISPLAY_RATE as 5 columns are rendered at a time
 #define GAME_RATE 50     // how often controls are fished for
 #define BALL_RATE 5      // how often the ball moves
+=======
+#define PACER_RATE   500
+#define DISPLAY_RATE 500
+#define DRAW_RATE    100
+#define GAME_RATE    50
+#define BALL_RATE    2
+>>>>>>> refs/remotes/origin/main
 
 int main (void)
 {
