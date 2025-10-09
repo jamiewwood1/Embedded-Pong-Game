@@ -81,6 +81,8 @@ int main (void)
                 uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
                 if(ball.y == 0xFF) {
                     send_message_ball(&ball);
+                } else if(paddle_miss) {
+                    send_message_loss();
                 }
                 ball_ticks = 0;
             }

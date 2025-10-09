@@ -13,7 +13,7 @@ Daniel Shelley  DSH117
 
 uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x, uint8_t* turn)
 {
-    uint8_t score = 0; // 1 if ball misses paddle, 0 otherwise
+    uint8_t paddle_miss = 0; // 1 if ball misses paddle, 0 otherwise
 
     // UPDATE Y-COORDINATES
     if(*turn)
@@ -57,7 +57,7 @@ uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x, uint8_t* turn)
         }
     }
 
-    return score;
+    return paddle_miss;
 }
 
 
