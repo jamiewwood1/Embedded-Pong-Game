@@ -33,7 +33,6 @@ typedef struct {
 } Paddle_t;
 
 
-<<<<<<< HEAD
 typedef enum {
     LEFT = 0,
     RIGHT,
@@ -44,9 +43,6 @@ typedef enum {
 
 
 void move_ball(Ball_t* ball, uint8_t paddle1_y, uint8_t paddle2_y);
-=======
-uint8_t move_ball(Ball_t* ball, uint8_t paddle1_y, uint8_t paddle2_y);
->>>>>>> refs/remotes/origin/main
 
 void move_paddle(Paddle_t* paddle, uint8_t input);
 
