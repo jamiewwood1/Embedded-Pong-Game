@@ -15,17 +15,16 @@ uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x)
 {
     uint8_t score = 0;
 
+    // UPDATE Y-COORDINATES
     if(ball->y_dir == DOWN && (ball->y == Y_MAX || ball->y == Y_MAX - 1)) { // down, hitting very edge is used in debugging
         if(ball->x == paddle1_x) { // straight ahead
             ball->x_dir = STRAIGHT;
-            ball->y_dir = UP;
         } else if(ball->x == (paddle1_x + 1)) { // to right
-            ball->x_dir = RIGHT;
-            ball->y_dir = UP;
-        } else if(ball->x == (paddle1_x - 1)) {
             ball->x_dir = LEFT;
-            ball->y_dir = UP;
+        } else if(ball->x == (paddle1_x - 1)) {
+            ball->x_dir = RIGHT;
         }
+        ball->y_dir = UP;
     }
 
     if(ball->y_dir == UP) {
@@ -34,21 +33,23 @@ uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x)
         ball->y += 1;
     }
 
+
+    // UPDATE X-COORDINATES
     if(ball->x_dir == LEFT) { // left
         if(ball->x == X_MIN) {
             ball->x_dir = RIGHT;
-            ball->x += 1;
-        } else {
-            ball->x -= 1;
         }
     } else if(ball->x_dir == RIGHT) { // right
         if(ball->x == X_MAX) {
             ball->x_dir = LEFT;
-            ball->x -= 1;
-        } else {
-            ball->x += 1;
         }
     } // Nothing needs to change if going straight
+
+    if(ball->x_dir == LEFT) {
+        ball->x -= 1;
+    } else if(ball->x_dir == RIGHT) {
+        ball->x += 1;
+    }
 
     return score;
 }

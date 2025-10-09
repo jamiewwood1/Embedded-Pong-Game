@@ -89,5 +89,7 @@ void draw_paddles(Paddle_t* paddle1)
 void draw_ball(Ball_t* ball)
 {
     // Draw ball
-    bitmap[ball->y] = 0b1 << (6 - ball->x);
+    if(ball->y >= Y_MIN && ball->y <= Y_MAX && ball->x >= X_MIN && ball->x <= X_MAX) {
+        bitmap[ball->y] = 0b1 << (6 - ball->x);
+    }
 }
