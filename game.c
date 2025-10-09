@@ -43,6 +43,8 @@ int main (void)
 
     uint8_t nav_input = 0xFF;
 
+    uint8_t turn = 0;
+
     while (1)
     {
         pacer_wait();
@@ -71,13 +73,21 @@ int main (void)
             receive_navswitch_input(&nav_input);
             move_paddle(&paddle, nav_input);
         }
-
-        // update ball position
-        if(ball_ticks >= ball_ratio) {
-            uint8_t scored = move_ball(&ball, paddle.x);
-            send_message(&ball, scored);
-            ball_ticks = 0;
-        }
         
+        if (turn) {
+            // update ball position
+            if (ball_ticks >= ball_ratio) {
+                uint8_t scored = move_ball(&ball, paddle.x);
+                send_message(&ball, scored);
+                ball_ticks = 0;
+            }
+        } else {
+            // read message
+            if (ir_uart_read_ready_p ()) {
+                char char_read = ir_uart_getc ();
+                uint8_t received_message = (uint8_t)char_read; 
+                receive_message(received_message, &ball);
+            }
+        }
     }
 }
