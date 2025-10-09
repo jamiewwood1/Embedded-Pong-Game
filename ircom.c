@@ -11,34 +11,39 @@ Daniel Shelley  DSH117
 
 #define POS_MASK    0b00000111  // Mask for Bits 0, 1, 2
 #define DIR_MASK    0b00001000  // Mask for Bit 3 (Direction)
-#define SCORE_MASK  0b00010000  // Mask for Bit 4 (Scored Flag)
+#define LOSS_FRAME  0b01110000
 
-uint8_t construct_message(Ball_t* ball, uint8_t scored) {
+uint8_t construct_message_ball(Ball_t* ball) {
     uint8_t message = 0;
     message |= (ball->x & 0b111);
     message |= (ball->x_dir & 0b1) << 3; 
-    message |= (scored & 0b1) << 4; 
     return message;
 }
 
-void send_pong_message (Ball_t* ball, uint8_t scored)
+void send_message_ball(Ball_t* ball)
 {
-    uint8_t message = construct_pong_message(ball, scored);
+    uint8_t message = construct_pong_message(ball);
     ir_uart_putc((char)message);
+}
+
+void send_message_lost ()
+{
+    ir_uart_putc(LOSS_FRAME);
 }
 
 
 
-void receive_message(uint8_t message, Ball_t* ball)
+vvoid receive_message(uint8_t message, Ball_t* ball)
 {
-    uint8_t scored_flag = (message & SCORE_MASK) >> 4;
-    ball -> x = message & POS_MASK;
-    ball-> x_dir = (message & DIR_MASK) >> 3;
-
-    if (scored_flag) 
+    if (message == LOSS_FRAME)
     {
-        score 
-    } 
+        if (score > 9)
+        // Opponent sent loss frame -> you win
+        display_score
+        return;
+    }
 
+    ball->x = message & POS_MASK;
+    ball->x_dir = (message & DIR_MASK) >> 3;
 }
 

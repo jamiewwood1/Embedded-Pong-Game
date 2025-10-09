@@ -16,6 +16,12 @@ Daniel Shelley  DSH117
 #include "ir_uart.h"
 #include "tinygl.h"
 
-uint8_t send_message (Ball_t* ball);
+uint8_t construct_message(Ball_t* ball, uint8_t scored);
+
+void send_message_ball(Ball_t* ball);
+
+void send_message_lost();
+
+void receive_message(uint8_t message, Ball_t* ball);
 
 #endif IRCOM_H
