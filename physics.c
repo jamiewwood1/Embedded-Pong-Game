@@ -16,7 +16,7 @@ uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x, uint8_t* turn)
     uint8_t score = 0; // 1 if ball misses paddle, 0 otherwise
 
     // UPDATE Y-COORDINATES
-    if(ball-> != 0xFF)
+    if(*turn)
     {
         if(ball->y_dir == DOWN && (ball->y == Y_MAX - 1)) { // down, hitting very edge is used in debugging
             if(ball->x == paddle1_x) { // straight ahead
@@ -31,11 +31,12 @@ uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x, uint8_t* turn)
             }
         } else if (ball->y == Y_MAX) {
             score = 1; // ball missed paddle
-        } else if(ball->y_dir == UP && ball->y == Y_MIN) { // for debugging
+        } else if(ball->y_dir == UP && ball->y == Y_MIN) { // when hits ceiling
             ball->y = 0xFF;
+            *turn = 0;
         }
 
-        if(ball->y_dir == UP) {
+        if((ball->y_dir == UP) && (ball->y != 0xFF)) {
             ball->y -= 1;
         } else if(ball->y_dir == DOWN) {
             ball->y += 1;
@@ -55,7 +56,7 @@ uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x, uint8_t* turn)
             ball->x += 1;
         }
     }
-    
+
     return score;
 }
 

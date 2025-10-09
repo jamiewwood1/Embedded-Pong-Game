@@ -12,6 +12,7 @@ Daniel Shelley  DSH117
 #include "display.h"
 #include "physics.h"
 #include "control.h"
+#include "ircom.h"
 
 #define PACER_RATE 500
 #define DISPLAY_RATE 500 // for TinyGL and refresh rate
@@ -77,8 +78,10 @@ int main (void)
         if (turn) {
             // update ball position
             if (ball_ticks >= ball_ratio) {
-                uint8_t scored = move_ball(&ball, paddle.x);
-                //send_message(&ball, scored);
+                uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
+                if(ball.y == 0xFF) {
+                    send_message_ball(&ball);
+                }
                 ball_ticks = 0;
             }
         } else {
