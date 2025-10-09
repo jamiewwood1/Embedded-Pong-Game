@@ -18,6 +18,8 @@ Daniel Shelley  DSH117
 
 #define X_MIN 0
 #define X_MAX 6
+#define Y_MIN 0
+#define Y_MAX 4
 
 
 typedef struct {
@@ -42,11 +44,11 @@ typedef enum {
 } Direction_s;
 
 
-void move_ball(Ball_t* ball, uint8_t paddle1_y, uint8_t paddle2_y);
+void move_ball(Ball_t* ball, uint8_t paddle1_x);
 
 void move_paddle(Paddle_t* paddle, uint8_t input);
 
-Ball_t ball_init(uint8_t x, uint8_t y, uint8_t x_dir, uint8_t y_dir);
+Ball_t ball_init(uint8_t x, uint8_t y, Direction_s x_dir, Direction_s y_dir);
 
 Paddle_t paddle_init(uint8_t x);
 
