@@ -55,7 +55,7 @@ int main (void)
 
         // only draw once all columns have displayed once
         if(draw_ticks >= draw_ratio) {
-            draw_bitmap(&pad_1, &pad_2, &ball);
+            draw_bitmap(&paddle, &ball);
             draw_ticks = 0;
         }
 
@@ -74,7 +74,7 @@ int main (void)
 
         // update ball position
         if(ball_ticks >= ball_ratio) {
-            move_ball(&ball, paddle.y);
+            move_ball(&ball, paddle.x);
             ball_ticks = 0;
         }
     }

@@ -42,9 +42,9 @@ void display_column(uint8_t row_pattern, uint8_t current_column);
 
 void refresh_matrix();
 
-void draw_bitmap(Paddle_t* paddle1, Paddle_t* paddle2, Ball_t* ball);
+void draw_bitmap(Paddle_t* paddle1, Ball_t* ball);
 
-void draw_paddles(Paddle_t* paddle1, Paddle_t* paddle2);
+void draw_paddles(Paddle_t* paddle1);
 
 void draw_ball(Ball_t* ball);
 

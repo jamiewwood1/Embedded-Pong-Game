@@ -66,7 +66,7 @@ void refresh_matrix()
 }
 
 
-void draw_bitmap(Paddle_t* paddle1, Paddle_t* paddle2, Ball_t* ball)
+void draw_bitmap(Paddle_t* paddle1, Ball_t* ball)
 {
     bitmap[0] = 0x00;
     bitmap[1] = 0x00;
@@ -74,20 +74,16 @@ void draw_bitmap(Paddle_t* paddle1, Paddle_t* paddle2, Ball_t* ball)
     bitmap[3] = 0x00;
     bitmap[4] = 0x00;
 
-    draw_paddles(paddle1, paddle2);
+    draw_paddles(paddle1);
     draw_ball(ball);
 }
 
 
-void draw_paddles(Paddle_t* paddle1, Paddle_t* paddle2)
+void draw_paddles(Paddle_t* paddle1)
 {   
     // Player 1
-    bitmap[paddle1->y] |= 0b01000000;
-    bitmap[paddle1->y + 1] |= 0b01000000;
-
-    // Player 2
-    bitmap[paddle2->y] |= 0b00000001;
-    bitmap[paddle2->y + 1] |= 0b00000001;
+    bitmap[paddle1->x] |= 0b01000000;
+    bitmap[paddle1->x + 1] |= 0b01000000;
 }
 
 
