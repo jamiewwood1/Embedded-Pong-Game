@@ -18,7 +18,7 @@ Daniel Shelley  DSH117
 #define DISPLAY_RATE 500 // for TinyGL and refresh rate
 #define DRAW_RATE 100    // 1/5th of DISPLAY_RATE as 5 columns are rendered at a time
 #define GAME_RATE 50     // how often controls are fished for
-#define BALL_RATE 2      // how often the ball moves
+#define BALL_RATE 5      // how often the ball moves
 
 int main (void)
 {
@@ -39,9 +39,8 @@ int main (void)
     uint8_t ball_ticks = 0; // For ball movement updates
     uint8_t ball_ratio = PACER_RATE / BALL_RATE;
 
-    Paddle_t pad_1 = paddle_init(0);
-    Paddle_t pad_2 = paddle_init(0);
-    Ball_t ball = ball_init(3, 3, 1, 1);
+    Paddle_t paddle = paddle_init(0);
+    Ball_t ball = ball_init(3, 3, STRAIGHT, DOWN);
 
     uint8_t nav_input = 0xFF;
 
@@ -71,12 +70,12 @@ int main (void)
         if(game_ticks >= game_ratio) {
             // e.g read for navswitch input, change paddle position, update ball, transmit IR
             receive_navswitch_input(&nav_input);
-            move_paddle(&pad_1, nav_input);
+            move_paddle(&paddle, nav_input);
         }
 
         // update ball position
         if(ball_ticks >= ball_ratio) {
-            move_ball(&ball, pad_1.y, pad_2.y);
+            move_ball(&ball, paddle.y);
             ball_ticks = 0;
         }
     }
