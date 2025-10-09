@@ -82,14 +82,14 @@ void draw_bitmap(Paddle_t* paddle1, Ball_t* ball)
 void draw_paddles(Paddle_t* paddle1)
 {   
     // Player 1
-    bitmap[paddle1->x] |= 0b01000000;
-    bitmap[paddle1->x + 1] |= 0b01000000;
+    bitmap[4] = 0b111 << (paddle1->x - 1);
 }
 
 
 void draw_ball(Ball_t* ball)
 {
     // Draw ball
-    // 6 - x because 1 << 0 corresponds to right edge, and 1 << 6 corresponds to left edge
-    bitmap[ball->y] |= (1 << (6 - ball->x));
+    if(ball->y >= Y_MIN && ball->y <= Y_MAX && ball->x >= X_MIN && ball->x <= X_MAX) {
+        bitmap[ball->y] = 0b1 << (6 - ball->x);
+    }
 }

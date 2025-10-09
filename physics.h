@@ -44,7 +44,7 @@ typedef enum {
 } Direction_s;
 
 
-void move_ball(Ball_t* ball, uint8_t paddle1_x);
+uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x);
 
 void move_paddle(Paddle_t* paddle, uint8_t input);
 

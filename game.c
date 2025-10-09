@@ -38,8 +38,8 @@ int main (void)
     uint8_t ball_ticks = 0; // For ball movement updates
     uint8_t ball_ratio = PACER_RATE / BALL_RATE;
 
-    Paddle_t paddle = paddle_init(0);
-    Ball_t ball = ball_init(3, 3, STRAIGHT, DOWN);
+    Paddle_t paddle = paddle_init(3);
+    Ball_t ball = ball_init(3, 0, STRAIGHT, DOWN);
 
     uint8_t nav_input = 0xFF;
 
