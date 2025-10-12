@@ -16,7 +16,7 @@ all: game.out
 
 
 # Compile: create object files from C source files.
-game.o: game.c ../../drivers/avr/system.h ../../utils/pacer.h ircom.h display.h physics.h
+game.o: game.c ../../drivers/avr/system.h ../../utils/pacer.h ircom.h display.h physics.h control.h blueled.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 display.o: display.c ../../drivers/avr/system.h ../../drivers/avr/pio.h display.h physics.h
@@ -55,11 +55,14 @@ timer0.o: ../../drivers/avr/timer0.c ../../drivers/avr/bits.h ../../drivers/avr/
 navswitch.o: ../../drivers/navswitch.c ../../drivers/avr/system.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
-blueled.o: blueled.c ../../drivers/avr/system.h blueled.h
+blueled.o: blueled.c ../../drivers/avr/pio.h ../../drivers/avr/system.h blueled.h
+	$(CC) -c $(CFLAGS) $< -o $@
+
+pio.o: ../../drivers/avr/pio.c ../../drivers/avr/pio.h ../../drivers/avr/system.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 # Link: create ELF output file from object files.
-game.out: game.o ircom.o system.o display.o physics.o control.o pacer.o timer.o navswitch.o ir_uart.o timer0.o usart1.o prescale.o blueled.o
+game.out: game.o ircom.o system.o display.o physics.o control.o pacer.o timer.o navswitch.o ir_uart.o timer0.o usart1.o prescale.o pio.o blueled.o
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 

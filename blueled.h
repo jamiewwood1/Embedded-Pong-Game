@@ -12,11 +12,12 @@ Daniel Shelley  DSH117
 #define BLUELED_H
 
 #include "system.h"
+#include "pio.h"
 
-static void bled_init(void);
+void bled_init(void);
 
-static void bled_on(void);
+void bled_on(void);
 
-static void bled_off(void);
+void bled_off(void);
 
 #endif // BLUELED_H

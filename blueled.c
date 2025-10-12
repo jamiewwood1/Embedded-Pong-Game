@@ -8,22 +8,23 @@ Daniel Shelley  DSH117
 */
 
 
+#include <avr/io.h>
 #include "blueled.h"
 
 
-static void bled_init(void)
+void bled_init(void)
 {
     DDRC |= (1 << 2);
 }
 
 
-static void bled_on(void)
+void bled_on(void)
 {
     PORTC |= (1 << 2);
 }
 
 
-static void bled_off(void)
+void bled_off(void)
 {
     PORTC &= ~(1 << 2);
 }
