@@ -23,11 +23,11 @@ uint8_t construct_message_ball(Ball_t* ball) {
 
 void send_message_ball(Ball_t* ball)
 {
-    uint8_t message = construct_message(ball);
+    uint8_t message = construct_message_ball(ball);
     ir_uart_putc((char)message);
 }
 
-void send_message_lost ()
+void send_message_loss()
 {
     ir_uart_putc(LOSS_FRAME);
 }

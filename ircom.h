@@ -18,8 +18,8 @@ uint8_t construct_message(Ball_t* ball);
 
 void send_message_ball(Ball_t* ball);
 
-void send_message_lost();
+void send_message_loss();
 
 void receive_message(uint8_t message, Ball_t* ball);
 
-#endif IRCOM_H
+#endif // IRCOM_H
