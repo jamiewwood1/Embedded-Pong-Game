@@ -55,9 +55,11 @@ timer0.o: ../../drivers/avr/timer0.c ../../drivers/avr/bits.h ../../drivers/avr/
 navswitch.o: ../../drivers/navswitch.c ../../drivers/avr/system.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
+blueled.o: blueled.c ../../drivers/avr/system.h blueled.h
+	$(CC) -c $(CFLAGS) $< -o $@
 
 # Link: create ELF output file from object files.
-game.out: game.o ircom.o system.o display.o physics.o control.o pacer.o timer.o navswitch.o ir_uart.o timer0.o usart1.o prescale.o
+game.out: game.o ircom.o system.o display.o physics.o control.o pacer.o timer.o navswitch.o ir_uart.o timer0.o usart1.o prescale.o blueled.o
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 
