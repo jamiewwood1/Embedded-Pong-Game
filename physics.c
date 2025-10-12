@@ -85,3 +85,12 @@ Paddle_t paddle_init(uint8_t x)
 
     return paddle;
 }
+
+
+void ball_reset(Ball_t* ball)
+{
+    ball->x = 3;
+    ball->y = 0;
+    ball->x_dir = STRAIGHT;
+    ball->y_dir = DOWN;
+}
