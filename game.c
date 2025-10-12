@@ -41,11 +41,50 @@ static Ball_t ball;
 
 static uint8_t nav_input;
 
+static uint8_t our_points;
+static uint8_t their_points;
+
+
+void update_bitmap(void)
+{
+    if(draw_ticks >= draw_ratio) {
+        draw_bitmap(&paddle, &ball);
+        draw_ticks = 0;
+    }
+}
+
+
+void update_matrix(void)
+{
+    if(display_ticks >= display_ratio) {
+        refresh_matrix();
+        display_ticks = 0;
+    }
+}
+
+
+void update_input(void)
+{
+    if(game_ticks >= game_ratio) {
+        // e.g read for navswitch input, change paddle position, update ball, transmit IR
+        receive_navswitch_input(&nav_input);
+        move_paddle(&paddle, nav_input);
+        game_ticks = 0;
+    }
+}
+
 
 void game_logic()
 {
-    if (turn && (round == 0)) { // game not started
-
+    if (!turn && (combo == 0)) { // game not started
+        if (nav_input == NAVSWITCH_PUSH) {
+            turn = 1;
+            ball_reset(&ball);
+            if (ball_ticks >= ball_ratio) {
+                uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
+                ball_ticks = 0;
+            }
+        }
     } else if (turn) { // our turn
         // update ball position
         if (ball_ticks >= ball_ratio) {
@@ -53,8 +92,10 @@ void game_logic()
             if(ball.y == 0xFF) {
                 combo += 1;
                 send_message_ball(&ball);
+                turn = 0;
             } else if(paddle_miss) {
                 send_message_loss();
+                turn = 0;
             }
             ball_ticks = 0;
         }
@@ -80,8 +121,11 @@ int main (void)
     ball = ball_init(3, 0xFF, STRAIGHT, DOWN);
     nav_input = 0xFF;
 
-    turn = 1;
+    turn = 0;
     combo = 0;
+
+    our_points = 0;
+    their_points = 0;
 
     while (1)
     {
@@ -93,26 +137,10 @@ int main (void)
         game_ticks += 1;
         ball_ticks += 1;
 
-        // only draw once all columns have displayed once
-        if(draw_ticks >= draw_ratio) {
-            draw_bitmap(&paddle, &ball);
-            draw_ticks = 0;
-        }
-
-        // display each column on each refresh
-        if(display_ticks >= display_ratio) {
-            refresh_matrix();
-            display_ticks = 0;
-        }
-
-        // update game-logic
-        if(game_ticks >= game_ratio) {
-            // e.g read for navswitch input, change paddle position, update ball, transmit IR
-            receive_navswitch_input(&nav_input);
-            move_paddle(&paddle, nav_input);
-        }
+        update_bitmap(); // only draw once all columns have displayed once
+        update_matrix(); // display each column on each refresh
+        update_input();  // update game-logic (and inputs)
         
-        // Game Logic
         game_logic();
     }
 }
