@@ -75,7 +75,7 @@ void update_input(void)
 }
 
 
-void game_logic()
+void game_logic(void)
 {
     if (!turn && (combo == 0)) { // game not started
         if (nav_input == NAVSWITCH_PUSH) {
@@ -114,7 +114,7 @@ int main (void)
 {
     system_init();
     pacer_init(PACER_RATE);
-    display_init(DISPLAY_RATE);
+    display_init();
     navswitch_init();
     bled_init();
 

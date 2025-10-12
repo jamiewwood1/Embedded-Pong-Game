@@ -36,11 +36,11 @@ static const pio_t led_cols[] =
 };
 
 
-void display_init();
+void display_init(void);
 
 void display_column(uint8_t row_pattern, uint8_t current_column);
 
-void refresh_matrix();
+void refresh_matrix(void);
 
 void draw_bitmap(Paddle_t* paddle1, Ball_t* ball);
 

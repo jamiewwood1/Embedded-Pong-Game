@@ -18,7 +18,7 @@ uint8_t construct_message(Ball_t* ball);
 
 void send_message_ball(Ball_t* ball);
 
-void send_message_loss();
+void send_message_loss(void);
 
 void receive_message(uint8_t message, Ball_t* ball);
 
