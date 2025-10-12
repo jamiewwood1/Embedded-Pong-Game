@@ -20,6 +20,55 @@ Daniel Shelley  DSH117
 #define GAME_RATE 50     // how often controls are fished for
 #define BALL_RATE 5      // how often the ball moves
 
+
+static uint8_t display_ticks = 0;
+static uint8_t display_ratio = PACER_RATE / DISPLAY_RATE;
+
+static uint8_t draw_ticks = 0;
+static uint8_t draw_ratio = PACER_RATE / DRAW_RATE;
+
+static uint8_t game_ticks = 0; // For control logic updates
+static uint8_t game_ratio = PACER_RATE / GAME_RATE;
+
+static uint8_t ball_ticks = 0; // For ball movement updates
+static uint8_t ball_ratio = PACER_RATE / BALL_RATE;
+
+static uint8_t turn;
+static uint8_t combo;
+
+static Paddle_t paddle;
+static Ball_t ball;
+
+static uint8_t nav_input;
+
+
+void game_logic()
+{
+    if (turn && (round == 0)) { // game not started
+
+    } else if (turn) { // our turn
+        // update ball position
+        if (ball_ticks >= ball_ratio) {
+            uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
+            if(ball.y == 0xFF) {
+                combo += 1;
+                send_message_ball(&ball);
+            } else if(paddle_miss) {
+                send_message_loss();
+            }
+            ball_ticks = 0;
+        }
+    } else { // their turn
+        // read message
+        if (ir_uart_read_ready_p ()) {
+            char char_read = ir_uart_getc ();
+            uint8_t received_message = (uint8_t)char_read; 
+            receive_message(received_message, &ball);
+        }
+    }
+}
+
+
 int main (void)
 {
     system_init();
@@ -27,24 +76,12 @@ int main (void)
     display_init(DISPLAY_RATE);
     navswitch_init();
 
-    uint8_t display_ticks = 0;
-    uint8_t display_ratio = PACER_RATE / DISPLAY_RATE;
+    paddle = paddle_init(3);
+    ball = ball_init(3, 0xFF, STRAIGHT, DOWN);
+    nav_input = 0xFF;
 
-    uint8_t draw_ticks = 0;
-    uint8_t draw_ratio = PACER_RATE / DRAW_RATE;
-
-    uint8_t game_ticks = 0; // For control logic updates
-    uint8_t game_ratio = PACER_RATE / GAME_RATE;
-
-    uint8_t ball_ticks = 0; // For ball movement updates
-    uint8_t ball_ratio = PACER_RATE / BALL_RATE;
-
-    Paddle_t paddle = paddle_init(3);
-    Ball_t ball = ball_init(3, 0, STRAIGHT, DOWN);
-
-    uint8_t nav_input = 0xFF;
-
-    uint8_t turn = 0;
+    turn = 1;
+    combo = 0;
 
     while (1)
     {
@@ -75,24 +112,7 @@ int main (void)
             move_paddle(&paddle, nav_input);
         }
         
-        if (turn) {
-            // update ball position
-            if (ball_ticks >= ball_ratio) {
-                uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
-                if(ball.y == 0xFF) {
-                    send_message_ball(&ball);
-                } else if(paddle_miss) {
-                    send_message_loss();
-                }
-                ball_ticks = 0;
-            }
-        } else {
-            // read message
-            if (ir_uart_read_ready_p ()) {
-                char char_read = ir_uart_getc ();
-                uint8_t received_message = (uint8_t)char_read; 
-                receive_message(received_message, &ball);
-            }
-        }
+        // Game Logic
+        game_logic();
     }
 }
