@@ -29,7 +29,7 @@ void send_message_ball(Ball_t* ball)
 
 void send_message_loss()
 {
-    ir_uart_putc(LOSS_FRAME);
+    ir_uart_putc(GAME_LOSS_FRAME);
 }
 
 

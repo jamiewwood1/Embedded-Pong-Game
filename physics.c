@@ -18,7 +18,7 @@ uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x, uint8_t* turn)
     // UPDATE Y-COORDINATES
     if(*turn)
     {
-        if(ball->y_dir == DOWN && (ball->y == Y_MAX - 1)) { // down, hitting very edge is used in debugging
+        if(ball->y_dir == DOWN && (ball->y == Y_MAX - 1)) { // down
             if(ball->x == paddle1_x) { // straight ahead
                 ball->x_dir = STRAIGHT;
                 ball->y_dir = UP;
