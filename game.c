@@ -79,7 +79,7 @@ void game_logic()
 {
     if (!turn && (combo == 0)) { // game not started
         if (nav_input == NAVSWITCH_PUSH) {
-            turn = 1;
+            turn = ~0;
             ball_reset(&ball);
             move_ball(&ball, paddle.x, &turn);
             ball_ticks = 0;
@@ -95,6 +95,7 @@ void game_logic()
             } else if(paddle_miss) {
                 send_message_loss();
                 turn = 0;
+                combo = 0;
             }
             ball_ticks = 0;
         }
