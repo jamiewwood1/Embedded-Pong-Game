@@ -17,7 +17,7 @@ static uint8_t bitmap[] =
 };
 
 
-void display_init(uint16_t display_rate)
+void display_init()
 {
     // Initialize LED Matrix
     for (uint8_t i = 0; i < NUM_ROWS; i += 1) {

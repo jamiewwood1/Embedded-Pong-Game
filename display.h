@@ -36,7 +36,7 @@ static const pio_t led_cols[] =
 };
 
 
-void display_init(uint16_t display_rate);
+void display_init();
 
 void display_column(uint8_t row_pattern, uint8_t current_column);
 
