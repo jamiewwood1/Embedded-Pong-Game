@@ -15,9 +15,15 @@ Daniel Shelley  DSH117
 #define GAME_LOSS_FRAME  0b01100000  // Frame for a game loss
 
 uint8_t construct_message_ball(Ball_t* ball) {
-    uint8_t message = 0;
-    message |= (ball->x & 0b111);
-    message |= (ball->x_dir & 0b1) << 3; 
+    uint8_t message = 0b00000000;
+
+    message |= (ball->x & POS_MASK);
+    if (ball->x_dir == LEFT) {
+        message |= (1 << 3) & DIR_MASK;
+    } else if (ball->x_dir == RIGHT) {
+        message |= (1 << 4) & DIR_MASK;
+    }
+    
     return message;
 }
 

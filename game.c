@@ -13,10 +13,11 @@ Daniel Shelley  DSH117
 #include "physics.h"
 #include "control.h"
 #include "ircom.h"
+#include "blueled.h"
 
 #define PACER_RATE 500
-#define DISPLAY_RATE 500 // for TinyGL and refresh rate
-#define DRAW_RATE 100    // 1/5th of DISPLAY_RATE as 5 columns are rendered at a time
+#define DISPLAY_RATE 250 // for TinyGL and refresh rate
+#define DRAW_RATE 50     // 1/5th of DISPLAY_RATE as 5 columns are rendered at a time
 #define GAME_RATE 50     // how often controls are fished for
 #define BALL_RATE 5      // how often the ball moves
 
@@ -80,10 +81,8 @@ void game_logic()
         if (nav_input == NAVSWITCH_PUSH) {
             turn = 1;
             ball_reset(&ball);
-            if (ball_ticks >= ball_ratio) {
-                uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
-                ball_ticks = 0;
-            }
+            move_ball(&ball, paddle.x, &turn);
+            ball_ticks = 0;
         }
     } else if (turn) { // our turn
         // update ball position
@@ -116,6 +115,7 @@ int main (void)
     pacer_init(PACER_RATE);
     display_init(DISPLAY_RATE);
     navswitch_init();
+    bled_init();
 
     paddle = paddle_init(3);
     ball = ball_init(3, 0xFF, STRAIGHT, DOWN);
@@ -136,6 +136,12 @@ int main (void)
         draw_ticks += 1;
         game_ticks += 1;
         ball_ticks += 1;
+
+        if (turn) {
+            bled_on();
+        } else {
+            bled_off();
+        }
 
         update_bitmap(); // only draw once all columns have displayed once
         update_matrix(); // display each column on each refresh
