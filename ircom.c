@@ -31,9 +31,7 @@ void send_message_lost ()
     ir_uart_putc(LOSS_FRAME);
 }
 
-
-
-vvoid receive_message(uint8_t message, Ball_t* ball)
+void receive_message(uint8_t message, Ball_t* ball)
 {
     if (message == LOSS_FRAME)
     {
