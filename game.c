@@ -22,10 +22,10 @@ Daniel Shelley  DSH117
 #define BALL_RATE 5      // how often the ball moves
 
 
-static uint8_t display_ticks = 0;
+static uint8_t display_ticks = 0; // For display matrix refresh updates
 static uint8_t display_ratio = PACER_RATE / DISPLAY_RATE;
 
-static uint8_t draw_ticks = 0;
+static uint8_t draw_ticks = 0; // For matrix drawing updates
 static uint8_t draw_ratio = PACER_RATE / DRAW_RATE;
 
 static uint8_t game_ticks = 0; // For control logic updates
@@ -79,6 +79,14 @@ void game_logic(void)
 {
     if (!turn && (combo == 0)) { // game not started
         if (nav_input == NAVSWITCH_PUSH) {
+            // Skeleton code for connection request
+            // while (!ir_uart_read_ready_p()) {
+            //     continue;
+            // }
+            // char char_read = ir_uart_getc ();
+            // uint8_t received_message = (uint8_t)char_read; 
+            // receive_message(received_message, &ball);
+
             turn = ~0;
             ball_reset(&ball);
             move_ball(&ball, paddle.x, &turn);
@@ -101,7 +109,7 @@ void game_logic(void)
         }
     } else { // their turn
         // read message
-        if (ir_uart_read_ready_p ()) {
+        if (ir_uart_read_ready_p()) {
             char char_read = ir_uart_getc ();
             uint8_t received_message = (uint8_t)char_read; 
             receive_message(received_message, &ball);
