@@ -45,7 +45,7 @@ static uint8_t nav_input;
 static uint8_t our_points;
 static uint8_t their_points;
 
-
+// Draw on bitmap, provided paddle and ball locations
 void update_bitmap(void)
 {
     if(draw_ticks >= draw_ratio) {
@@ -54,7 +54,7 @@ void update_bitmap(void)
     }
 }
 
-
+// Refresh matrix columns, updates one column at a time
 void update_matrix(void)
 {
     if(display_ticks >= display_ratio) {
@@ -63,7 +63,7 @@ void update_matrix(void)
     }
 }
 
-
+// Retrieves current input on the navswitch
 void update_input(void)
 {
     if(game_ticks >= game_ratio) {
@@ -74,7 +74,7 @@ void update_input(void)
     }
 }
 
-
+// Runs the game logic
 void game_logic(void)
 {
     if (!turn && (combo == 0)) { // game not started
@@ -90,7 +90,7 @@ void game_logic(void)
             uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
             if(ball.y == 0xFF) {
                 combo += 1;
-                send_message_ball(&ball);
+                // send_message_ball(&ball);
                 turn = 0;
             } else if(paddle_miss) {
                 send_message_loss();
@@ -112,18 +112,20 @@ void game_logic(void)
 
 int main (void)
 {
+    // Initialize subsystems
     system_init();
     pacer_init(PACER_RATE);
     display_init();
     navswitch_init();
     bled_init();
 
+    // Initialize paddle and ball positions
     paddle = paddle_init(3);
     ball = ball_init(3, 0xFF, STRAIGHT, DOWN);
     nav_input = 0xFF;
 
-    turn = 0;
-    combo = 0;
+    turn = 0;  // Keeps track if we have ball on our side or not
+    combo = 0; // To track if match is ongoing or not
 
     our_points = 0;
     their_points = 0;
@@ -138,7 +140,7 @@ int main (void)
         game_ticks += 1;
         ball_ticks += 1;
 
-        if (turn) {
+        if (turn) { // For debugging
             bled_on();
         } else {
             bled_off();
