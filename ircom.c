@@ -30,7 +30,7 @@ uint8_t construct_message_ball(Ball_t* ball) {
 void send_message_ball(Ball_t* ball)
 {
     uint8_t message = construct_message_ball(ball);
-    ir_uart_putc((char)message);
+    ir_uart_putc(message);
 }
 
 void send_message_loss(void)
@@ -50,7 +50,15 @@ void receive_message(uint8_t message, Ball_t* ball)
     //     return;
     // }
 
-    ball->x = message & POS_MASK;
-    ball->x_dir = (message & DIR_MASK) >> 3;
+    uint8_t x_val = message & POS_MASK;
+    ball->x = 6 - x_val; // flipped because of mirrored positioning
+    uint8_t x_dir_val = (message & DIR_MASK) >> 3;
+    if (x_dir_val == 0b01) {
+        ball->x_dir = RIGHT;
+    } else if (x_dir_val == 0b10) {
+        ball->x_dir = LEFT;
+    } else {
+        ball->x_dir = STRAIGHT;
+    }
 }
 
