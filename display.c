@@ -17,7 +17,7 @@ static uint8_t bitmap[] =
 };
 
 
-void display_init(uint16_t display_rate)
+void display_init(void)
 {
     // Initialize LED Matrix
     for (uint8_t i = 0; i < NUM_ROWS; i += 1) {
@@ -51,7 +51,7 @@ void display_column(uint8_t row_pattern, uint8_t current_column)
 }
 
 
-void refresh_matrix()
+void refresh_matrix(void)
 {
     static uint8_t current_column = 0;
 
@@ -75,7 +75,9 @@ void draw_bitmap(Paddle_t* paddle1, Ball_t* ball)
     bitmap[4] = 0x00;
 
     draw_paddles(paddle1);
-    draw_ball(ball);
+    if (ball->y != 0xFF) {
+        draw_ball(ball);
+    }
 }
 
 
@@ -89,7 +91,7 @@ void draw_paddles(Paddle_t* paddle1)
 void draw_ball(Ball_t* ball)
 {
     // Draw ball
-    if(ball->y >= Y_MIN && ball->y <= Y_MAX && ball->x >= X_MIN && ball->x <= X_MAX) {
+    if (ball->y <= Y_MAX && ball->x <= X_MAX) {
         bitmap[ball->y] = 0b1 << (6 - ball->x);
     }
 }

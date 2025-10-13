@@ -52,4 +52,6 @@ Ball_t ball_init(uint8_t x, uint8_t y, Direction_s x_dir, Direction_s y_dir);
 
 Paddle_t paddle_init(uint8_t x);
 
+void ball_reset(Ball_t* ball);
+
 #endif // PHYSICS_H

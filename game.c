@@ -13,38 +13,130 @@ Daniel Shelley  DSH117
 #include "physics.h"
 #include "control.h"
 #include "ircom.h"
+#include "blueled.h"
 
 #define PACER_RATE 500
-#define DISPLAY_RATE 500 // for TinyGL and refresh rate
-#define DRAW_RATE 100    // 1/5th of DISPLAY_RATE as 5 columns are rendered at a time
+#define DISPLAY_RATE 250 // for TinyGL and refresh rate
+#define DRAW_RATE 50     // 1/5th of DISPLAY_RATE as 5 columns are rendered at a time
 #define GAME_RATE 50     // how often controls are fished for
 #define BALL_RATE 5      // how often the ball moves
 
+
+static uint8_t display_ticks = 0; // For display matrix refresh updates
+static uint8_t display_ratio = PACER_RATE / DISPLAY_RATE;
+
+static uint8_t draw_ticks = 0; // For matrix drawing updates
+static uint8_t draw_ratio = PACER_RATE / DRAW_RATE;
+
+static uint8_t game_ticks = 0; // For control logic updates
+static uint8_t game_ratio = PACER_RATE / GAME_RATE;
+
+static uint8_t ball_ticks = 0; // For ball movement updates
+static uint8_t ball_ratio = PACER_RATE / BALL_RATE;
+
+static uint8_t turn;
+static uint8_t combo;
+
+static Paddle_t paddle;
+static Ball_t ball;
+
+static uint8_t nav_input;
+
+static uint8_t our_points;
+static uint8_t their_points;
+
+// Draw on bitmap, provided paddle and ball locations
+void update_bitmap(void)
+{
+    if(draw_ticks >= draw_ratio) {
+        draw_bitmap(&paddle, &ball);
+        draw_ticks = 0;
+    }
+}
+
+// Refresh matrix columns, updates one column at a time
+void update_matrix(void)
+{
+    if(display_ticks >= display_ratio) {
+        refresh_matrix();
+        display_ticks = 0;
+    }
+}
+
+// Retrieves current input on the navswitch
+void update_input(void)
+{
+    if(game_ticks >= game_ratio) {
+        // e.g read for navswitch input, change paddle position, update ball, transmit IR
+        receive_navswitch_input(&nav_input);
+        move_paddle(&paddle, nav_input);
+        game_ticks = 0;
+    }
+}
+
+// Runs the game logic
+void game_logic(void)
+{
+    if (!turn && (combo == 0)) { // game not started
+        if (nav_input == NAVSWITCH_PUSH) {
+            // Skeleton code for connection request
+            // while (!ir_uart_read_ready_p()) {
+            //     continue;
+            // }
+            // char char_read = ir_uart_getc ();
+            // uint8_t received_message = (uint8_t)char_read; 
+            // receive_message(received_message, &ball);
+
+            turn = ~0;
+            ball_reset(&ball);
+            move_ball(&ball, paddle.x, &turn);
+            ball_ticks = 0;
+        }
+    } else if (turn) { // our turn
+        // update ball position
+        if (ball_ticks >= ball_ratio) {
+            uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
+            if(ball.y == 0xFF) {
+                combo += 1;
+                // send_message_ball(&ball);
+                turn = 0;
+            } else if(paddle_miss) {
+                send_message_loss();
+                turn = 0;
+                combo = 0;
+            }
+            ball_ticks = 0;
+        }
+    } else { // their turn
+        // read message
+        if (ir_uart_read_ready_p()) {
+            char char_read = ir_uart_getc ();
+            uint8_t received_message = (uint8_t)char_read; 
+            receive_message(received_message, &ball);
+        }
+    }
+}
+
+
 int main (void)
 {
+    // Initialize subsystems
     system_init();
     pacer_init(PACER_RATE);
-    display_init(DISPLAY_RATE);
+    display_init();
     navswitch_init();
+    bled_init();
 
-    uint8_t display_ticks = 0;
-    uint8_t display_ratio = PACER_RATE / DISPLAY_RATE;
+    // Initialize paddle and ball positions
+    paddle = paddle_init(3);
+    ball = ball_init(3, 0xFF, STRAIGHT, DOWN);
+    nav_input = 0xFF;
 
-    uint8_t draw_ticks = 0;
-    uint8_t draw_ratio = PACER_RATE / DRAW_RATE;
+    turn = 0;  // Keeps track if we have ball on our side or not
+    combo = 0; // To track if match is ongoing or not
 
-    uint8_t game_ticks = 0; // For control logic updates
-    uint8_t game_ratio = PACER_RATE / GAME_RATE;
-
-    uint8_t ball_ticks = 0; // For ball movement updates
-    uint8_t ball_ratio = PACER_RATE / BALL_RATE;
-
-    Paddle_t paddle = paddle_init(3);
-    Ball_t ball = ball_init(3, 0, STRAIGHT, DOWN);
-
-    uint8_t nav_input = 0xFF;
-
-    uint8_t turn = 0;
+    our_points = 0;
+    their_points = 0;
 
     while (1)
     {
@@ -56,43 +148,16 @@ int main (void)
         game_ticks += 1;
         ball_ticks += 1;
 
-        // only draw once all columns have displayed once
-        if(draw_ticks >= draw_ratio) {
-            draw_bitmap(&paddle, &ball);
-            draw_ticks = 0;
-        }
-
-        // display each column on each refresh
-        if(display_ticks >= display_ratio) {
-            refresh_matrix();
-            display_ticks = 0;
-        }
-
-        // update game-logic
-        if(game_ticks >= game_ratio) {
-            // e.g read for navswitch input, change paddle position, update ball, transmit IR
-            receive_navswitch_input(&nav_input);
-            move_paddle(&paddle, nav_input);
-        }
-        
-        if (turn) {
-            // update ball position
-            if (ball_ticks >= ball_ratio) {
-                uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
-                if(ball.y == 0xFF) {
-                    send_message_ball(&ball);
-                } else if(paddle_miss) {
-                    send_message_loss();
-                }
-                ball_ticks = 0;
-            }
+        if (turn) { // For debugging
+            bled_on();
         } else {
-            // read message
-            if (ir_uart_read_ready_p ()) {
-                char char_read = ir_uart_getc ();
-                uint8_t received_message = (uint8_t)char_read; 
-                receive_message(received_message, &ball);
-            }
+            bled_off();
         }
+
+        update_bitmap(); // only draw once all columns have displayed once
+        update_matrix(); // display each column on each refresh
+        update_input();  // update game-logic (and inputs)
+        
+        game_logic();
     }
 }
