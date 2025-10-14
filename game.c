@@ -110,6 +110,7 @@ void game_logic(void)
                 turn = 0;
                 combo = 0;
                 their_points += 1;
+                check_for_game_end(uint8_t* our_points, uint8_t* their_points)
                 display_score(&our_points);
             }
             ball_ticks = 0;
@@ -124,6 +125,7 @@ void game_logic(void)
                 turn = 0;
                 combo = 0;
                 our_points += 1;
+                check_for_game_end(uint8_t* our_points, uint8_t* their_points)
                 display_score(&our_points);
             } else {
                 receive_message(received_message, &ball);

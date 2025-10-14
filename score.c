@@ -19,7 +19,7 @@ void display_score(uint8_t* score)
     buffer[1] = '\0';
     tinygl_text(buffer);
     uint16_t ticks = 0;
-    while (ticks < SCORE_PERIOD / (1000 / PACER_RATE))  // ~2 seconds at 500 Hz
+    while (ticks < SCORE_PERIOD / (1000 / PACER_RATE))
     {
         pacer_wait();
         tinygl_update();
@@ -33,6 +33,13 @@ void display_character (char character)
     buffer[0] = character;
     buffer[1] = '\0';
     tinygl_text (buffer);
+    uint16_t ticks = 0;
+    while (ticks < SCORE_PERIOD / (1000 / PACER_RATE))  
+    {
+        pacer_wait();
+        tinygl_update();
+        ticks++;
+    }
 }
 
 void check_for_game_end(uint8_t* our_points, uint8_t* their_points)
