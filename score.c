@@ -26,7 +26,7 @@ void display_score(uint8_t* score)
 }
 
 void display_character (char character)
-{a
+{
     char buffer[2];
     buffer[0] = character;
     buffer[1] = '\0';
