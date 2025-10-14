@@ -26,16 +26,16 @@ void display_character (char character)
     tinygl_text (buffer);
 }
 
-void check_for_game_end(uint8_t our_points, uint8_t their_points)
+void check_for_game_end(uint8_t* our_points, uint8_t* their_points)
 {
-    if (our_points >= WINNING_SCORE)
+    if (*our_points >= WINNING_SCORE)
     {
         display_character('W');
-        our_points = 0;
-        their_points = 0;
-    } else if (their_points >= WINNING_SCORE) {
+        *our_points = 0;
+        *their_points = 0;
+    } else if (*their_points >= WINNING_SCORE) {
         display_character('L');
-        our_points = 0;
-        their_points = 0;
+        *our_points = 0;
+        *their_points = 0;
     }
 }

@@ -105,6 +105,7 @@ void game_logic(void)
                 send_message_loss();
                 turn = 0;
                 combo = 0;
+                display_score(&our_points);
             }
             ball_ticks = 0;
         }
@@ -113,9 +114,10 @@ void game_logic(void)
         if (ir_uart_read_ready_p()) {
             char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read;
-            if(received_message == LOSS_FRAME) {
+            if(received_message == GAME_LOSS_FRAME) {
                 turn = 0;
                 combo = 0;
+                display_score(&our_points);
             } else {
                 receive_message(received_message, &ball);
                 turn = ~0;

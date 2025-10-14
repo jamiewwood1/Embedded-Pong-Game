@@ -20,7 +20,7 @@ Daniel Shelley  DSH117
 
 void display_score(uint8_t* score);
 
-void check_for_game_end(uint8_t our_points, uint8_t their_points);
+void check_for_game_end(uint8_t* our_points, uint8_t* their_points);
 
 void display_character (char character);
 
