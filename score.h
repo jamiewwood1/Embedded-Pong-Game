@@ -10,6 +10,9 @@ Daniel Shelley  DSH117
 #ifndef SCORE_H
 #define SCORE_H
 
+#define PACER_RATE 500
+#define SCORE_PERIOD 2000 
+
 #include "system.h"
 #include "pacer.h"
 #include "navswitch.h"
