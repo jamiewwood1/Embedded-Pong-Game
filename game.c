@@ -108,6 +108,7 @@ void game_logic(void)
                 paddle.x = 3;
                 turn = 0;
                 combo = 0;
+                their_points += 1;
                 display_score(&our_points);
             }
             ball_ticks = 0;
@@ -121,6 +122,7 @@ void game_logic(void)
                 paddle.x = 3;
                 turn = 0;
                 combo = 0;
+                our_points += 1;
                 display_score(&our_points);
             } else {
                 receive_message(received_message, &ball);
