@@ -141,6 +141,8 @@ int main (void)
     navswitch_init();
     bled_init();
     ir_uart_init();
+    tinygl_init(PACER_RATE);
+    tinygl_font_set(&font5x7_1);
 
     // Initialize paddle and ball positions
     paddle = paddle_init(3);
