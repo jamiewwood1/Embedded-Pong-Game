@@ -82,7 +82,7 @@ void game_logic(void)
             char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read; 
             receive_message(received_message, &ball);
-            turn = 0;
+            turn = 1;
         } else if (nav_input == NAVSWITCH_PUSH) {
             turn = ~0;
             ball_reset(&ball);
