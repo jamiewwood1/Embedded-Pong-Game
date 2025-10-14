@@ -18,12 +18,14 @@ Daniel Shelley  DSH117
 #include "score.h"
 #include "tinygl.h"
 #include "../fonts/font5x7_1.h"
+#include "timer.h"
 
 #define PACER_RATE 500
 #define DISPLAY_RATE 250 // for TinyGL and refresh rate
 #define DRAW_RATE 50     // 1/5th of DISPLAY_RATE as 5 columns are rendered at a time
 #define GAME_RATE 50     // how often controls are fished for
 #define BALL_RATE 5      // how often the ball moves
+#define SCORE_PERIOD 2000   // how long to display score
 
 
 static uint8_t display_ticks = 0; // For display matrix refresh updates
@@ -106,6 +108,7 @@ void game_logic(void)
                 turn = 0;
                 combo = 0;
                 display_score(&our_points);
+                timer_wait(SCORE_PERIOD);
             }
             ball_ticks = 0;
         }
@@ -118,6 +121,7 @@ void game_logic(void)
                 turn = 0;
                 combo = 0;
                 display_score(&our_points);
+                timer_wait(SCORE_PERIOD);
             } else {
                 receive_message(received_message, &ball);
                 turn = ~0;

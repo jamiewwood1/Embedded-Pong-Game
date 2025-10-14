@@ -16,7 +16,7 @@ all: game.out
 
 
 # Compile: create object files from C source files.
-game.o: game.c ../../drivers/avr/system.h ../../utils/pacer.h ircom.h matrix.h physics.h control.h blueled.h ../../drivers/display.h
+game.o: game.c ../../drivers/avr/system.h ../../utils/pacer.h ircom.h matrix.h physics.h control.h blueled.h ../../drivers/display.h ../../drivers/avr/timer.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 matrix.o: matrix.c ../../drivers/avr/system.h ../../drivers/avr/pio.h matrix.h physics.h
