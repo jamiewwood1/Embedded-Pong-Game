@@ -12,7 +12,7 @@ Daniel Shelley  DSH117
 void display_score(uint8_t* score)
 {
     char buffer[2];
-    char score_char = *score + '0'; 
+    char score_char = (char)*score + '0'; 
     buffer[0] = score_char;
     buffer[1] = '\0';
     tinygl_text(buffer);
