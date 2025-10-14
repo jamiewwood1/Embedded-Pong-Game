@@ -53,6 +53,7 @@ void receive_message(uint8_t message, Ball_t* ball)
     uint8_t x_val = message & POS_MASK;
     ball->x = 6 - x_val; // flipped because of mirrored positioning
     ball->y = 0;
+    ball->y_dir = DOWN;
     uint8_t x_dir_val = (message & DIR_MASK) >> 3;
     if (x_dir_val == 0b01) {
         ball->x_dir = RIGHT;
