@@ -36,7 +36,7 @@ static const pio_t led_cols[] =
 };
 
 /* Displays a singular column according to the bitmap. */
-void display_matrix_column(uint8_t row_pattern, uint8_t current_column);
+static void display_matrix_column(uint8_t row_pattern, uint8_t current_column);
 
 /* Calls display_matrix_column(), then increments the current column value for the next column. */
 void refresh_matrix(void);
@@ -45,9 +45,9 @@ void refresh_matrix(void);
 void draw_bitmap(Paddle_t* paddle1, Ball_t* ball);
 
 /* Draws the paddle onto the 4th column bitmap. */
-void draw_paddles(Paddle_t* paddle1);
+static void draw_paddles(Paddle_t* paddle1);
 
 /* Draws the ball onto the bitmap corresponding to its position. */
-void draw_ball(Ball_t* ball);
+static void draw_ball(Ball_t* ball);
 
 #endif // MATRIX_H

@@ -12,7 +12,7 @@ Read header file for documentation.
 
 #include "ircom.h"
 
-uint8_t construct_message_ball(Ball_t* ball) {
+static uint8_t construct_message_ball(Ball_t* ball) {
     uint8_t message = 0b00000000;
 
     message |= (ball->x & POS_MASK);

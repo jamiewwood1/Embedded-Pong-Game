@@ -20,7 +20,7 @@ Daniel Shelley  DSH117
 #define GAME_LOSS_FRAME  0b11100000  // Frame for a game loss
 
 /* Constructs and returns a packet that details the ball's x-position and x-direction. */
-uint8_t construct_message(Ball_t* ball);
+static uint8_t construct_message(Ball_t* ball);
 
 /* Calls construct_message() and sends it to the IR emitter. */
 void send_message_ball(Ball_t* ball);

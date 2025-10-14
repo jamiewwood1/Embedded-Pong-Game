@@ -19,7 +19,7 @@ static uint8_t bitmap[] =
 };
 
 
-void display_matrix_column(uint8_t row_pattern, uint8_t current_column)
+static void display_matrix_column(uint8_t row_pattern, uint8_t current_column)
 {
     uint8_t previous_column = current_column;
     if (previous_column == 0) {
@@ -71,14 +71,14 @@ void draw_bitmap(Paddle_t* paddle1, Ball_t* ball)
 }
 
 
-void draw_paddles(Paddle_t* paddle1)
+static void draw_paddles(Paddle_t* paddle1)
 {   
     // Player 1
     bitmap[4] = 0b111 << (paddle1->x - 1);
 }
 
 
-void draw_ball(Ball_t* ball)
+static void draw_ball(Ball_t* ball)
 {
     // Draw ball
     if (ball->y <= Y_MAX && ball->x <= X_MAX) {
