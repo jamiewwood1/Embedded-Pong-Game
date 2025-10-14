@@ -119,7 +119,7 @@ void game_logic(void)
         if (ir_uart_read_ready_p()) {
             char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read;
-            if((received_message && GAME_LOSS_FRAME) != 0) {
+            if(received_message == GAME_LOSS_FRAME) {
                 paddle.x = 3;
                 turn = 0;
                 combo = 0;

@@ -17,7 +17,7 @@ Daniel Shelley  DSH117
 
 #define POS_MASK    0b00000111  // Mask for Bits 0, 1, 2          | 7 different x coords, 2 < log2(7) < 3
 #define DIR_MASK    0b00011000  // Mask for Bits 3, 4 (Direction) | 3 different directions, 1 < log2(3) < 2
-#define GAME_LOSS_FRAME  0b01100000  // Frame for a game loss
+#define GAME_LOSS_FRAME  0b11100000  // Frame for a game loss
 
 uint8_t construct_message(Ball_t* ball);
 
