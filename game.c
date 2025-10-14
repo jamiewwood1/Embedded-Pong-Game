@@ -14,6 +14,8 @@ Daniel Shelley  DSH117
 #include "control.h"
 #include "ircom.h"
 #include "blueled.h"
+#include "score.h"
+#include "tinygl.h"
 
 #define PACER_RATE 500
 #define DISPLAY_RATE 250 // for TinyGL and refresh rate

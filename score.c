@@ -11,25 +11,31 @@ Daniel Shelley  DSH117
 
 void display_score(uint8_t* score)
 {
-    char score_char = score + '0'; 
     char buffer[2];
+    char score_char = *score + '0'; 
     buffer[0] = score_char;
     buffer[1] = '\0';
     tinygl_text(buffer);
 }
 
-void check_for_game_end(void)
+void display_character (char character)
 {
-    if (score >= WINNING_SCORE)
+    char buffer[2];
+    buffer[0] = character;
+    buffer[1] = '\0';
+    tinygl_text (buffer);
+}
+
+void check_for_game_end(uint8_t our_points, uint8_t their_points)
+{
+    if (our_points >= WINNING_SCORE)
     {
-       
-        if (local_score > opponent_score) {
-            display_character('W');
-        } else {
-            display_character('L');
-        }
-        
-        local_score = 0;
-        opponent_score = 0;
+        display_character('W');
+        our_points = 0;
+        their_points = 0;
+    } else if (their_points >= WINNING_SCORE) {
+        display_character('L');
+        our_points = 0;
+        their_points = 0;
     }
 }

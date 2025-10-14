@@ -25,10 +25,13 @@ display.o: display.c ../../drivers/avr/system.h ../../drivers/avr/pio.h display.
 physics.o: physics.c physics.h ../../drivers/navswitch.h ../../drivers/avr/system.h ../../drivers/avr/timer.h ../../utils/pacer.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
+score.o: score.c score.h ../../drivers/avr/system.h ../../drivers/navswitch.h ../../utils/pacer.h ../../drivers/avr/ir_uart.h ../../utils/tinygl.h 
+	$(CC) -c $(CFLAGS) $< -o $@
+
 control.o: control.c ../../drivers/navswitch.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
-system.o: ../../drivers/avr/system.c ../../drivers/avr/system.h
+system.o: ../../drivers/avr/system.c ../../drivers/avr/system.h ../../drivers/avr/ir_uart.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 pacer.o: ../../utils/pacer.c ../../drivers/avr/system.h ../../drivers/avr/timer.h ../../utils/pacer.h
@@ -61,8 +64,11 @@ blueled.o: blueled.c ../../drivers/avr/pio.h ../../drivers/avr/system.h blueled.
 pio.o: ../../drivers/avr/pio.c ../../drivers/avr/pio.h ../../drivers/avr/system.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
+tinygl.o: ../../utils/tinygl.c ../../utils/tinygl.h ../../drivers/avr/system.h ../../drivers/display.h ../../utils/font.h
+	$(CC) -c $(CFLAGS) $< -o $@
+
 # Link: create ELF output file from object files.
-game.out: game.o ircom.o system.o display.o physics.o control.o pacer.o timer.o navswitch.o ir_uart.o timer0.o usart1.o prescale.o pio.o blueled.o
+game.out: game.o ircom.o system.o display.o physics.o control.o pacer.o timer.o navswitch.o ir_uart.o timer0.o usart1.o prescale.o pio.o blueled.o score.o tinygl.o
 	$(CC) $(CFLAGS) $^ -o $@ -lm
 	$(SIZE) $@
 
