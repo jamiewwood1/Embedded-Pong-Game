@@ -112,9 +112,15 @@ void game_logic(void)
         // read message
         if (ir_uart_read_ready_p()) {
             char char_read = ir_uart_getc();
-            uint8_t received_message = (uint8_t)char_read; 
-            receive_message(received_message, &ball);
-            turn = ~0;
+            uint8_t received_message = (uint8_t)char_read;
+            if(received_message == LOSS_FRAME) {
+                turn = 0;
+                combo = 0;
+            } else {
+                receive_message(received_message, &ball);
+                turn = ~0;
+                combo += 1;
+            }
         }
     }
 }
