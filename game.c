@@ -80,15 +80,12 @@ void update_input(void)
 void game_logic(void)
 {
     if (!turn && (combo == 0)) { // game not started
-        if (nav_input == NAVSWITCH_PUSH) {
-            // Skeleton code for connection request
-            // while (!ir_uart_read_ready_p()) {
-            //     continue;
-            // }
-            // char char_read = ir_uart_getc ();
-            // uint8_t received_message = (uint8_t)char_read; 
-            // receive_message(received_message, &ball);
-
+        if (ir_uart_read_ready_p()) {
+            char char_read = ir_uart_getc();
+            uint8_t received_message = (uint8_t)char_read; 
+            receive_message(received_message, &ball);
+            turn = 1;
+        } else if (nav_input == NAVSWITCH_PUSH) {
             turn = ~0;
             ball_reset(&ball);
             move_ball(&ball, paddle.x, &turn);
@@ -100,7 +97,7 @@ void game_logic(void)
             uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
             if(ball.y == 0xFF) {
                 combo += 1;
-                // send_message_ball(&ball);
+                send_message_ball(&ball);
                 turn = 0;
             } else if(paddle_miss) {
                 send_message_loss();
@@ -112,7 +109,7 @@ void game_logic(void)
     } else { // their turn
         // read message
         if (ir_uart_read_ready_p()) {
-            char char_read = ir_uart_getc ();
+            char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read; 
             receive_message(received_message, &ball);
         }
@@ -128,6 +125,7 @@ int main (void)
     display_init();
     navswitch_init();
     bled_init();
+    ir_uart_init();
 
     // Initialize paddle and ball positions
     paddle = paddle_init(3);
