@@ -26,6 +26,7 @@ Daniel Shelley  DSH117
 #define GAME_RATE 50     // how often controls are fished for
 #define BALL_RATE 5      // how often the ball moves
 #define SCORE_PERIOD 2000   // how long to display score
+#define MESSAGE_RATE 10
 
 
 static uint8_t display_ticks = 0; // For display matrix refresh updates
@@ -105,6 +106,7 @@ void game_logic(void)
                 turn = 0;
             } else if(paddle_miss) {
                 send_message_loss();
+                paddle.x = 3;
                 turn = 0;
                 combo = 0;
                 display_score(&our_points);
@@ -117,7 +119,8 @@ void game_logic(void)
         if (ir_uart_read_ready_p()) {
             char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read;
-            if(received_message && GAME_LOSS_FRAME) {
+            if((received_message && GAME_LOSS_FRAME) != 0) {
+                paddle.x = 3;
                 turn = 0;
                 combo = 0;
                 display_score(&our_points);
@@ -143,6 +146,7 @@ int main (void)
     ir_uart_init();
     tinygl_init(PACER_RATE);
     tinygl_font_set(&font5x7_1);
+    tinygl_text_speed_set(MESSAGE_RATE);
 
     // Initialize paddle and ball positions
     paddle = paddle_init(3);
