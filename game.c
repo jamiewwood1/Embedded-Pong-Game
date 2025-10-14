@@ -114,6 +114,7 @@ void game_logic(void)
             char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read; 
             receive_message(received_message, &ball);
+            turn = ~0;
         }
     }
 }
