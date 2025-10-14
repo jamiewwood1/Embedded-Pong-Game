@@ -110,6 +110,7 @@ void game_logic(void)
                 turn = 0;
                 combo = 0;
                 display_score(&our_points);
+                tinygl_update();
                 timer_wait(SCORE_PERIOD);
             }
             ball_ticks = 0;
@@ -124,6 +125,7 @@ void game_logic(void)
                 turn = 0;
                 combo = 0;
                 display_score(&our_points);
+                tinygl_update();
                 timer_wait(SCORE_PERIOD);
             } else {
                 receive_message(received_message, &ball);
