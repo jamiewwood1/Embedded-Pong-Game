@@ -13,6 +13,7 @@ Daniel Shelley  DSH117
 #include "system.h"
 #include "ir_uart.h"
 #include "tinygl.h"
+#include "physics.h"
 
 uint8_t construct_message(Ball_t* ball);
 

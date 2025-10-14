@@ -1,6 +1,6 @@
 /*
 Filename:
-display.c
+matrix.c
 
 Authors:
 Jamie Wood      JWO107
@@ -8,7 +8,7 @@ Daniel Shelley  DSH117
 */
 
 
-#include "display.h"
+#include "matrix.h"
 
 
 static uint8_t bitmap[] =
@@ -17,19 +17,19 @@ static uint8_t bitmap[] =
 };
 
 
-void display_init(void)
-{
-    // Initialize LED Matrix
-    for (uint8_t i = 0; i < NUM_ROWS; i += 1) {
-        pio_config_set(led_rows[i], PIO_OUTPUT_HIGH);
-    }
-    for (uint8_t j = 0; j < NUM_COLS; j += 1) {
-        pio_config_set(led_cols[j], PIO_OUTPUT_LOW);
-    }
-}
+// void matrix_init(void)
+// {
+//     // Initialize LED Matrix
+//     for (uint8_t i = 0; i < NUM_ROWS; i += 1) {
+//         pio_config_set(led_rows[i], PIO_OUTPUT_HIGH);
+//     }
+//     for (uint8_t j = 0; j < NUM_COLS; j += 1) {
+//         pio_config_set(led_cols[j], PIO_OUTPUT_LOW);
+//     }
+// }
 
 
-void display_column(uint8_t row_pattern, uint8_t current_column)
+void display_matrix_column(uint8_t row_pattern, uint8_t current_column)
 {
     uint8_t previous_column = current_column;
     if (previous_column == 0) {
@@ -55,7 +55,7 @@ void refresh_matrix(void)
 {
     static uint8_t current_column = 0;
 
-    display_column(bitmap[current_column], current_column);
+    display_matrix_column(bitmap[current_column], current_column);
 
     current_column += 1;
 

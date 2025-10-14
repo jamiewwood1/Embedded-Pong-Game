@@ -10,12 +10,14 @@ Daniel Shelley  DSH117
 #include "system.h"
 #include "pacer.h"
 #include "display.h"
+#include "matrix.h"
 #include "physics.h"
 #include "control.h"
 #include "ircom.h"
 #include "blueled.h"
 #include "score.h"
 #include "tinygl.h"
+#include "../fonts/font5x7_1.h"
 
 #define PACER_RATE 500
 #define DISPLAY_RATE 250 // for TinyGL and refresh rate

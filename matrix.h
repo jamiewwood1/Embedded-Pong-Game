@@ -1,14 +1,14 @@
 /*
 Filename:
-display.h
+matrix.h
 
 Authors:
 Jamie Wood      JWO107
 Daniel Shelley  DSH117
 */
 
-#ifndef DISPLAY_H
-#define DISPLAY_H
+#ifndef MATRIX_H
+#define MATRIX_H
 
 #include "physics.h"
 #include "system.h"
@@ -36,9 +36,9 @@ static const pio_t led_cols[] =
 };
 
 
-void display_init(void);
+// void matrix_init(void);
 
-void display_column(uint8_t row_pattern, uint8_t current_column);
+void display_matrix_column(uint8_t row_pattern, uint8_t current_column);
 
 void refresh_matrix(void);
 
@@ -48,4 +48,4 @@ void draw_paddles(Paddle_t* paddle1);
 
 void draw_ball(Ball_t* ball);
 
-#endif // DISPLAY_H
+#endif // MATRIX_H
