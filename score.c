@@ -16,10 +16,17 @@ void display_score(uint8_t* score)
     buffer[0] = score_char;
     buffer[1] = '\0';
     tinygl_text(buffer);
+    uint16_t ticks = 0;
+    while (ticks < SCORE_PERIOD / (1000 / PACER_RATE))  // ~2 seconds at 500 Hz
+    {
+        pacer_wait();
+        tinygl_update();
+        ticks++;
+    }
 }
 
 void display_character (char character)
-{
+{a
     char buffer[2];
     buffer[0] = character;
     buffer[1] = '\0';
