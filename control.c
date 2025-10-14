@@ -5,6 +5,8 @@ control.c
 Authors:
 Jamie Wood      JWO107
 Daniel Shelley  DSH117
+
+Read header file for documentation.
 */
 
 

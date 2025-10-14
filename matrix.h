@@ -19,7 +19,7 @@ static const uint8_t NUM_ROWS = 7;
 static const uint8_t NUM_COLS = 5;
 
 
-/** Define PIO pins driving LED matrix rows.  */
+/* Define PIO pins driving LED matrix rows. */
 static const pio_t led_rows[] =
 {
     LEDMAT_ROW1_PIO, LEDMAT_ROW2_PIO, LEDMAT_ROW3_PIO, 
@@ -28,24 +28,26 @@ static const pio_t led_rows[] =
 };
 
 
-/** Define PIO pins driving LED matrix columns.  */
+/* Define PIO pins driving LED matrix columns. */
 static const pio_t led_cols[] =
 {
     LEDMAT_COL1_PIO, LEDMAT_COL2_PIO, LEDMAT_COL3_PIO,
     LEDMAT_COL4_PIO, LEDMAT_COL5_PIO
 };
 
-
-// void matrix_init(void);
-
+/* Displays a singular column according to the bitmap. */
 void display_matrix_column(uint8_t row_pattern, uint8_t current_column);
 
+/* Calls display_matrix_column(), then increments the current column value for the next column. */
 void refresh_matrix(void);
 
+/* Draws the paddle and ball onto the bitmap. */
 void draw_bitmap(Paddle_t* paddle1, Ball_t* ball);
 
+/* Draws the paddle onto the 4th column bitmap. */
 void draw_paddles(Paddle_t* paddle1);
 
+/* Draws the ball onto the bitmap corresponding to its position. */
 void draw_ball(Ball_t* ball);
 
 #endif // MATRIX_H

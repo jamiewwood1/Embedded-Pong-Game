@@ -1,7 +1,7 @@
-# File:   Makefile
-# Author: Put your name(s) and usercodes here
-# Date:   Put the date here
-# Descr:  Makefile for game
+# File:    Makefile
+# Authors: Daniel Shelley (DSH117) & Jamie Wood (JWO107)
+# Date:    14/10/25
+# Descr:   Makefile for game
 
 # Definitions.
 CC = avr-gcc

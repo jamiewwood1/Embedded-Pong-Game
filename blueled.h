@@ -14,10 +14,13 @@ Daniel Shelley  DSH117
 #include "system.h"
 #include "pio.h"
 
+/* Initialize LED. */
 void bled_init(void);
 
+/* Turn LED on. */
 void bled_on(void);
 
+/* Turn LED off. */
 void bled_off(void);
 
 #endif // BLUELED_H

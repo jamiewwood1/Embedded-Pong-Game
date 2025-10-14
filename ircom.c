@@ -5,6 +5,8 @@ ircom.c
 Authors:
 Jamie Wood      JWO107
 Daniel Shelley  DSH117
+
+Read header file for documentation.
 */
 
 
@@ -38,14 +40,6 @@ void send_message_loss(void)
 
 void receive_message(uint8_t message, Ball_t* ball)
 {
-    // if (message == LOSS_FRAME)
-    // {
-    //     if (score > 9)
-    //     // Opponent sent loss frame -> you win
-    //     // display_score
-    //     return;
-    // }
-
     uint8_t x_val = message & POS_MASK;
     ball->x = 6 - x_val; // flipped because of mirrored positioning
     ball->y = 0;

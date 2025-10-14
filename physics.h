@@ -44,14 +44,20 @@ typedef enum {
 } Direction_s;
 
 
+/* Updates ball position based on ball & paddle positioning, orientation relative to each other,
+   and based on the direction(s) the ball is traversing at. */
 uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x, uint8_t* turn);
 
+/* Move the paddle according to the navswitch input. */
 void move_paddle(Paddle_t* paddle, uint8_t input);
 
+/* Initializes the ball object. */
 Ball_t ball_init(uint8_t x, uint8_t y, Direction_s x_dir, Direction_s y_dir);
 
+/* Initializes (your) paddle object. */
 Paddle_t paddle_init(uint8_t x);
 
+/* Resets the positioning, and velocity direction of the ball. */
 void ball_reset(Ball_t* ball);
 
 #endif // PHYSICS_H
