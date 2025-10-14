@@ -13,6 +13,7 @@ Daniel Shelley  DSH117
 
 #include "navswitch.h"
 
+/* Fish for a navswitch input and returns it. Only returns a recently "initiated" input, i.e no held inputs. */
 void receive_navswitch_input(uint8_t* input);
 
 #endif // CONTROL_H

@@ -5,6 +5,8 @@ matrix.c
 Authors:
 Jamie Wood      JWO107
 Daniel Shelley  DSH117
+
+Read header file for documentation.
 */
 
 
@@ -15,18 +17,6 @@ static uint8_t bitmap[] =
 {
     0x00, 0x00, 0x00, 0x00, 0x00
 };
-
-
-// void matrix_init(void)
-// {
-//     // Initialize LED Matrix
-//     for (uint8_t i = 0; i < NUM_ROWS; i += 1) {
-//         pio_config_set(led_rows[i], PIO_OUTPUT_HIGH);
-//     }
-//     for (uint8_t j = 0; j < NUM_COLS; j += 1) {
-//         pio_config_set(led_cols[j], PIO_OUTPUT_LOW);
-//     }
-// }
 
 
 void display_matrix_column(uint8_t row_pattern, uint8_t current_column)

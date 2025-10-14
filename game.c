@@ -52,7 +52,8 @@ static uint8_t nav_input;
 static uint8_t our_points;
 static uint8_t their_points;
 
-// Draw on bitmap, provided paddle and ball locations
+
+/* Draw on bitmap, provided paddle and ball locations */
 void update_bitmap(void)
 {
     if(draw_ticks >= draw_ratio) {
@@ -61,7 +62,7 @@ void update_bitmap(void)
     }
 }
 
-// Refresh matrix columns, updates one column at a time
+/* Refresh matrix columns, updates one column at a time */
 void update_matrix(void)
 {
     if(display_ticks >= display_ratio) {
@@ -70,7 +71,7 @@ void update_matrix(void)
     }
 }
 
-// Retrieves current input on the navswitch
+/* Retrieves current input on the navswitch */
 void update_input(void)
 {
     if(game_ticks >= game_ratio) {
@@ -81,7 +82,7 @@ void update_input(void)
     }
 }
 
-// Runs the game logic
+/* Runs the game logic */
 void game_logic(void)
 {
     if (!turn && (combo == 0)) { // game not started
@@ -135,7 +136,7 @@ void game_logic(void)
     }
 }
 
-
+/* Main function. Initialize subsystems run tick incrementing, and update game logic. */
 int main (void)
 {
     // Initialize subsystems
