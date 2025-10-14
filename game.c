@@ -106,7 +106,6 @@ void game_logic(void)
             } else if(paddle_miss) {
                 send_message_loss();
                 paddle.x = 3;
-                ball_reset(&ball);
                 turn = 0;
                 combo = 0;
                 display_score(&our_points);
@@ -122,7 +121,6 @@ void game_logic(void)
             uint8_t received_message = (uint8_t)char_read;
             if(received_message == GAME_LOSS_FRAME) {
                 paddle.x = 3;
-                ball_reset(&ball);
                 turn = 0;
                 combo = 0;
                 display_score(&our_points);
