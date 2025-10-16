@@ -21,7 +21,7 @@ Daniel Shelley  DSH117
 
 #define WINNING_SCORE 2
 
-/* Shows your score on the matrix using tinygl for a 2 second period */
+/* Shows your score on the matrix using tinygl for a variable period */
 void display_score(uint8_t* score);
 
 /* checks the local and opponent score for game end and displays 'W' or 'L' if it has ended */

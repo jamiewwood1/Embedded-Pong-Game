@@ -13,7 +13,7 @@ Read header file for documentation.
 #include "ircom.h"
 
 uint8_t construct_message_ball(Ball_t* ball) {
-    uint8_t message = 0b00000000;
+    uint8_t message = 0b00000000; // packet is an 8-bit sequence
 
     message |= (ball->x & POS_MASK);
     if (ball->x_dir == LEFT) {
@@ -45,6 +45,8 @@ void receive_message(uint8_t message, Ball_t* ball)
     ball->y = 0;
     ball->y_dir = DOWN;
     uint8_t x_dir_val = (message & DIR_MASK) >> 3; // take x direction and bitshift into either 1 or 2 for easy comparisons
+    
+    // Assign x-direction
     if (x_dir_val == 0b01) {
         ball->x_dir = RIGHT;
     } else if (x_dir_val == 0b10) {

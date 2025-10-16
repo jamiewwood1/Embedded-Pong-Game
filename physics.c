@@ -67,9 +67,9 @@ uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x, uint8_t* turn)
 void move_paddle(Paddle_t* paddle, uint8_t input)
 {
     if((paddle->x > X_MIN+1) && (input == NAVSWITCH_NORTH)) {
-        paddle->x -= 1;
+        paddle->x -= 1; // shift paddle left
     } else if((paddle->x < X_MAX-1) && (input == NAVSWITCH_SOUTH)) {
-        paddle->x += 1;
+        paddle->x += 1; // shift paddle right
     }
 }
 
@@ -92,8 +92,8 @@ Paddle_t paddle_init(uint8_t x)
 
 void ball_reset(Ball_t* ball)
 {
-    ball->x = MATRIX_MIDDLE_X;
-    ball->y = 0;
+    ball->x = MATRIX_MIDDLE_X; // X-axis centre
+    ball->y = Y_MIN; // Top of Y-axis
     ball->x_dir = STRAIGHT;
     ball->y_dir = DOWN;
 }
