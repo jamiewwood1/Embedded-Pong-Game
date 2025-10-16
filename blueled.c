@@ -16,17 +16,17 @@ Read header file for documentation.
 
 void bled_init(void)
 {
-    DDRC |= (1 << 2);
+    DDRC |= (1 << 2); // set DDRC2 as output
 }
 
 
 void bled_on(void)
 {
-    PORTC |= (1 << 2);
+    PORTC |= (1 << 2); // set PORTC2 to 1
 }
 
 
 void bled_off(void)
 {
-    PORTC &= ~(1 << 2);
+    PORTC &= ~(1 << 2); // set PORTC2 to 0
 }
