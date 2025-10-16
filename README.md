@@ -1,4 +1,4 @@
-# Daniel Shelley (DSH117) and Jamie Wood's (JWO107),PONG GAME
+# Daniel Shelley (DSH117) and Jamie Wood's (JWO107) PONG Game
 This is a simple PONG game with IR capabilities.
 
 ## Expected Runtime
