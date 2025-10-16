@@ -57,7 +57,7 @@ static uint8_t their_points;
 /* Draw on bitmap, provided paddle and ball locations */
 void update_bitmap(void)
 {
-    if(draw_ticks >= draw_ratio) {
+    if (draw_ticks >= draw_ratio) {
         draw_bitmap(&paddle, &ball);
         draw_ticks = 0;
     }
@@ -66,7 +66,7 @@ void update_bitmap(void)
 /* Refresh matrix columns, updates one column at a time */
 void update_matrix(void)
 {
-    if(display_ticks >= display_ratio) {
+    if (display_ticks >= display_ratio) {
         refresh_matrix();
         display_ticks = 0;
     }
@@ -75,7 +75,7 @@ void update_matrix(void)
 /* Retrieves current input on the navswitch */
 void update_input(void)
 {
-    if(game_ticks >= game_ratio) {
+    if (game_ticks >= game_ratio) {
         // e.g read for navswitch input, change paddle position, update ball, transmit IR
         receive_navswitch_input(&nav_input);
         move_paddle(&paddle, nav_input);
@@ -102,11 +102,11 @@ void game_logic(void)
         // update ball position
         if (ball_ticks >= ball_ratio) {
             uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
-            if(ball.y == 0xFF) {
+            if (ball.y == 0xFF) {
                 combo += 1;
                 send_message_ball(&ball);
                 turn = TURN_THEM;
-            } else if(paddle_miss) {
+            } else if (paddle_miss) {
                 send_message_loss();
                 paddle.x = MATRIX_MIDDLE_X;
                 turn = TURN_THEM;
@@ -122,7 +122,7 @@ void game_logic(void)
         if (ir_uart_read_ready_p()) {
             char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read;
-            if(received_message == GAME_LOSS_FRAME) {
+            if (received_message == GAME_LOSS_FRAME) {
                 paddle.x = MATRIX_MIDDLE_X;
                 turn = TURN_THEM;
                 combo = 0;
@@ -164,8 +164,7 @@ int main (void)
     our_points = 0;
     their_points = 0;
 
-    while (1)
-    {
+    while (1) {
         pacer_wait();
         
         // Increment ticks

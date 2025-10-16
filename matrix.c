@@ -52,8 +52,7 @@ void refresh_matrix(void)
     current_column += 1;
 
     // update current column to the next one, or loop to the first if already on the last
-    if (current_column > (LEDMAT_COLS_NUM - 1))
-    {
+    if (current_column > (LEDMAT_COLS_NUM - 1)) {
         current_column = 0;
     }
 }

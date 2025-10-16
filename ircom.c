@@ -15,9 +15,9 @@ Read header file for documentation.
 uint8_t construct_message_ball(Ball_t* ball) {
     uint8_t message = 0b00000000; // packet is an 8-bit sequence
 
-    message |= (ball->x & POS_MASK);
-    if (ball->x_dir == LEFT) {
-        message |= (1 << 3) & DIR_MASK;
+    message |= (ball->x & POS_MASK); // first 3 bits from the right of the 8 bit communicate x position
+    if (ball->x_dir == LEFT) { // bits 4 and 5 for x direction
+        message |= (1 << 3) & DIR_MASK; 
     } else if (ball->x_dir == RIGHT) {
         message |= (1 << 4) & DIR_MASK;
     }
@@ -33,7 +33,7 @@ void send_message_ball(Ball_t* ball)
 
 void send_message_loss(void)
 {
-    ir_uart_putc(GAME_LOSS_FRAME);
+    ir_uart_putc(GAME_LOSS_FRAME); // final 3 bits for a loss frame
 }
 
 

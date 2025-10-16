@@ -19,8 +19,7 @@ void display_score(uint8_t* score)
     buffer[1] = '\0';
     tinygl_text(buffer);
     uint16_t ticks = 0;
-    while (ticks < SCORE_PERIOD / (1000 / PACER_RATE)) // 1000 ms in a second
-    {
+    while (ticks < SCORE_PERIOD / (1000 / PACER_RATE)) { // 1000 ms in a second
         pacer_wait();
         tinygl_update();
         ticks++;
@@ -34,8 +33,7 @@ void display_character (char character)
     buffer[1] = '\0';
     tinygl_text (buffer);
     uint16_t ticks = 0;
-    while (ticks < SCORE_PERIOD / (1000 / PACER_RATE)) // 1000 ms in a second
-    {
+    while (ticks < SCORE_PERIOD / (1000 / PACER_RATE)) { // 1000 ms in a second
         pacer_wait();
         tinygl_update();
         ticks++;
@@ -44,10 +42,9 @@ void display_character (char character)
 
 void check_for_game_end(uint8_t* our_points, uint8_t* their_points)
 {
-    if (*our_points >= WINNING_SCORE)
-    {
+    if (*our_points >= WINNING_SCORE) {
         display_character('W');
-        *our_points = 0;
+        *our_points = 0; // reset game points
         *their_points = 0;
     } else if (*their_points >= WINNING_SCORE) {
         display_character('L');
