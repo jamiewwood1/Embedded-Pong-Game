@@ -27,7 +27,8 @@ Daniel Shelley  DSH117
 #define BALL_RATE 5      // how often the ball moves
 #define SCORE_PERIOD 2000   // how long to display score
 #define MESSAGE_RATE 10
-
+#define TURN_US ~0
+#define TURN_THEM 0
 
 static uint8_t display_ticks = 0; // For display matrix refresh updates
 static uint8_t display_ratio = PACER_RATE / DISPLAY_RATE;
@@ -90,9 +91,10 @@ void game_logic(void)
             char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read; 
             receive_message(received_message, &ball);
-            turn = 1;
-        } else if (nav_input == NAVSWITCH_PUSH) {
-            turn = ~0;
+            turn = TURN_US;
+            ball_ticks = 0;
+        } else if (nav_input == NAVSWITCH_PUSH) { // start game by pushing navswitch
+            turn = TURN_US;
             ball_reset(&ball);
             ball_ticks = 0;
         }
@@ -103,11 +105,11 @@ void game_logic(void)
             if(ball.y == 0xFF) {
                 combo += 1;
                 send_message_ball(&ball);
-                turn = 0;
+                turn = TURN_THEM;
             } else if(paddle_miss) {
                 send_message_loss();
-                paddle.x = 3;
-                turn = 0;
+                paddle.x = MATRIX_MIDDLE_X;
+                turn = TURN_THEM;
                 combo = 0;
                 their_points += 1;
                 check_for_game_end(&our_points, &their_points);
@@ -121,15 +123,16 @@ void game_logic(void)
             char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read;
             if(received_message == GAME_LOSS_FRAME) {
-                paddle.x = 3;
-                turn = 0;
+                paddle.x = MATRIX_MIDDLE_X;
+                turn = TURN_THEM;
                 combo = 0;
                 our_points += 1;
                 check_for_game_end(&our_points, &their_points);
                 display_score(&our_points);
             } else {
                 receive_message(received_message, &ball);
-                turn = ~0;
+                turn = TURN_US;
+                ball_ticks = 0;
                 combo += 1;
             }
         }
@@ -151,8 +154,8 @@ int main (void)
     tinygl_text_speed_set(MESSAGE_RATE);
 
     // Initialize paddle and ball positions
-    paddle = paddle_init(3);
-    ball = ball_init(3, 0xFF, STRAIGHT, DOWN);
+    paddle = paddle_init(MATRIX_MIDDLE_X);
+    ball = ball_init(MATRIX_MIDDLE_X, 0xFF, STRAIGHT, DOWN);
     nav_input = 0xFF;
 
     turn = 0;  // Keeps track if we have ball on our side or not

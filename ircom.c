@@ -44,7 +44,7 @@ void receive_message(uint8_t message, Ball_t* ball)
     ball->x = 6 - x_val; // flipped because of mirrored positioning
     ball->y = 0;
     ball->y_dir = DOWN;
-    uint8_t x_dir_val = (message & DIR_MASK) >> 3;
+    uint8_t x_dir_val = (message & DIR_MASK) >> 3; // take x direction and bitshift into either 1 or 2 for easy comparisons
     if (x_dir_val == 0b01) {
         ball->x_dir = RIGHT;
     } else if (x_dir_val == 0b10) {

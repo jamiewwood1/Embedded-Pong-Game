@@ -20,6 +20,7 @@ Daniel Shelley  DSH117
 #define X_MAX 6
 #define Y_MIN 0
 #define Y_MAX 4
+#define MATRIX_MIDDLE_X 3
 
 
 typedef struct {

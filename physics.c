@@ -33,6 +33,7 @@ uint8_t move_ball(Ball_t* ball, uint8_t paddle1_x, uint8_t* turn)
             }
         } else if (ball->y == Y_MAX) {
             paddle_miss = 1; // ball missed paddle
+            return paddle_miss;
         } else if(ball->y_dir == UP && ball->y == Y_MIN) { // when hits ceiling
             ball->y = 0xFF;
             *turn = 0;
@@ -91,7 +92,7 @@ Paddle_t paddle_init(uint8_t x)
 
 void ball_reset(Ball_t* ball)
 {
-    ball->x = 3;
+    ball->x = MATRIX_MIDDLE_X;
     ball->y = 0;
     ball->x_dir = STRAIGHT;
     ball->y_dir = DOWN;
