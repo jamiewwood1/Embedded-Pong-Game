@@ -87,50 +87,48 @@ void update_input(void)
 void game_logic(void)
 {
     if (!turn && (combo == 0)) { // game not started
-        if (ir_uart_read_ready_p()) {
+        if (ir_uart_read_ready_p()) { // if we get an IR transmission, make it OUR turn, and interpret ball position
             char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read; 
             receive_message(received_message, &ball);
             turn = TURN_US;
             ball_ticks = 0;
-        } else if (nav_input == NAVSWITCH_PUSH) { // start game by pushing navswitch
+        } else if (nav_input == NAVSWITCH_PUSH) { // start game by pushing navswitch, and make it OUR turn
             turn = TURN_US;
             ball_reset(&ball);
             ball_ticks = 0;
         }
     } else if (turn) { // our turn
-        // update ball position
-        if (ball_ticks >= ball_ratio) {
+        if (ball_ticks >= ball_ratio) { // update ball position
             uint8_t paddle_miss = move_ball(&ball, paddle.x, &turn);
-            if (ball.y == 0xFF) {
+            if(ball.y == 0xFF) { // if the ball has reached top, send IR transmission and make it THEIR turn
                 combo += 1;
                 send_message_ball(&ball);
                 turn = TURN_THEM;
-            } else if (paddle_miss) {
+            } else if(paddle_miss) { // if we miss the ball, send a loss message, reset paddle position and combo streak
                 send_message_loss();
                 paddle.x = MATRIX_MIDDLE_X;
                 turn = TURN_THEM;
                 combo = 0;
                 their_points += 1;
-                check_for_game_end(&our_points, &their_points);
-                display_score(&our_points);
+                check_for_game_end(&our_points, &their_points); // check scores if it ends the game
+                display_score(&our_points); // display our own score on the LED matrix
             }
             ball_ticks = 0;
         }
     } else { // their turn
-        // read message
-        if (ir_uart_read_ready_p()) {
+        if (ir_uart_read_ready_p()) { // read message if ready
             char char_read = ir_uart_getc();
             uint8_t received_message = (uint8_t)char_read;
-            if (received_message == GAME_LOSS_FRAME) {
+            if(received_message == GAME_LOSS_FRAME) { // if opponent declares they missed the ball, we get a point
                 paddle.x = MATRIX_MIDDLE_X;
                 turn = TURN_THEM;
                 combo = 0;
                 our_points += 1;
-                check_for_game_end(&our_points, &their_points);
-                display_score(&our_points);
+                check_for_game_end(&our_points, &their_points); // check scores if it ends the game
+                display_score(&our_points); // display our own score on the LED matrix
             } else {
-                receive_message(received_message, &ball);
+                receive_message(received_message, &ball); // interpret ball position and direction of movement
                 turn = TURN_US;
                 ball_ticks = 0;
                 combo += 1;
@@ -156,9 +154,11 @@ int main (void)
     // Initialize paddle and ball positions
     paddle = paddle_init(MATRIX_MIDDLE_X);
     ball = ball_init(MATRIX_MIDDLE_X, 0xFF, STRAIGHT, DOWN);
+    
+    // Reset navswitch input
     nav_input = 0xFF;
 
-    turn = 0;  // Keeps track if we have ball on our side or not
+    turn = TURN_THEM;  // Keeps track if we have ball on our side or not
     combo = 0; // To track if match is ongoing or not
 
     our_points = 0;
